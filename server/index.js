@@ -10,7 +10,10 @@ import { sendOrderMail, mailConfigured } from "./mail.js";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const PORT = process.env.PORT || 8080;
-const { ADMIN_USER = "admin", ADMIN_PASSWORD } = process.env;
+const { ADMIN_PASSWORD } = process.env;
+// Comma-separated logins, all sharing ADMIN_PASSWORD. Matched case-insensitively.
+const ADMIN_USERS = (process.env.ADMIN_USERS || "Dominik,Kasia,Sylwia,Dominika,Krzysiek")
+  .split(",").map(u => u.trim().toLowerCase()).filter(Boolean);
 
 // ---------- catalog (products.json, kept in memory) ----------
 const KEY = "products.json";
@@ -114,7 +117,7 @@ function adminAuth(req, res, next) {
   if (!ADMIN_PASSWORD) return res.status(503).send("Panel wyłączony: ustaw ADMIN_PASSWORD.");
   const [user, pass] = Buffer.from((req.get("authorization") || "").replace(/^Basic /, ""), "base64").toString().split(/:(.*)/s);
   const same = (a, b) => { const x = Buffer.from(a || ""), y = Buffer.from(b); return x.length === y.length && crypto.timingSafeEqual(x, y); };
-  if (same(user, ADMIN_USER) & same(pass, ADMIN_PASSWORD)) return next();
+  if (ADMIN_USERS.includes((user || "").trim().toLowerCase()) & same(pass, ADMIN_PASSWORD)) return next();
   res.set("WWW-Authenticate", 'Basic realm="Hurtownia Sylwia admin", charset="UTF-8"').status(401).send("Wymagane logowanie.");
 }
 // Admin API calls must carry this header: browsers can't add it cross-site without CORS, which blocks CSRF.

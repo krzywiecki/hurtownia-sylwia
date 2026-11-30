@@ -18,7 +18,7 @@ services:
     health_check:
       http_path: /api/products
     envs:
-      - { key: ADMIN_USER, value: admin, scope: RUN_TIME }
+      - { key: ADMIN_USERS, value: "Dominik,Kasia,Sylwia,Dominika,Krzysiek", scope: RUN_TIME }
       - { key: ADMIN_PASSWORD, type: SECRET, scope: RUN_TIME }
       - { key: GMAIL_USER, scope: RUN_TIME }
       - { key: GMAIL_APP_PASSWORD, type: SECRET, scope: RUN_TIME }
