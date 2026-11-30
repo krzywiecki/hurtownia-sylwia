@@ -14,11 +14,19 @@ const { ADMIN_USER = "admin", ADMIN_PASSWORD } = process.env;
 
 // ---------- catalog (products.json, kept in memory) ----------
 const KEY = "products.json";
-let catalog = await storage.readJSON(KEY);
-if (!catalog) {
-  catalog = JSON.parse(await fs.readFile(path.join(ROOT, "data/products.json"), "utf8"));
-  await storage.writeJSON(KEY, catalog);
-  console.log(`Seeded ${KEY} in ${storage.kind} storage from data/products.json`);
+const seed = async () => JSON.parse(await fs.readFile(path.join(ROOT, "data/products.json"), "utf8"));
+let catalog;
+try {
+  catalog = await storage.readJSON(KEY);
+  if (!catalog) {
+    catalog = await seed();
+    await storage.writeJSON(KEY, catalog);
+    console.log(`Seeded ${KEY} in ${storage.kind} storage from data/products.json`);
+  }
+} catch (e) {
+  // Bad Spaces settings must not take the whole site down – serve the seed catalog and say why.
+  console.error(`STORAGE ERROR (${storage.kind}) – check SPACES_* variables. Serving data/products.json read-only.`, e.name, e.message);
+  catalog = await seed();
 }
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -129,7 +137,11 @@ app.put("/api/admin/products", express.json({ limit: "1mb" }), async (req, res) 
   catch (e) { return res.status(400).json({ error: e.message }); }
   const before = catalog;
   const next = { ...catalog, products };
-  await storage.writeJSON(KEY, next);
+  try { await storage.writeJSON(KEY, next); }
+  catch (e) {
+    console.error("catalog save failed", e.name, e.message);
+    return res.status(500).json({ error: `Nie udało się zapisać (${e.name}). Sprawdź ustawienia Spaces.` });
+  }
   await storage.writeJSON(`backups/products-${new Date().toISOString().replace(/[:.]/g, "-")}.json`, before).catch(e => console.error("backup failed", e));
   catalog = next;
   // Remove uploaded photos that no product uses any more.
@@ -177,5 +189,7 @@ for (const dir of ["css", "fonts", "img", "js", "zamow", "certyfikaty"]) app.use
 for (const f of ["robots.txt", "sitemap.xml"]) app.get(`/${f}`, (req, res) => res.sendFile(path.join(ROOT, f)));
 
 app.use((req, res) => res.status(404).type("html").send('<!doctype html><meta charset="utf-8"><title>Nie znaleziono</title><p style="font-family:sans-serif;padding:40px">Nie ma takiej strony. <a href="/">Wróć na stronę główną</a>.</p>'));
+
+process.on("unhandledRejection", e => console.error("unhandled", e)); // log instead of crashing
 
 app.listen(PORT, () => console.log(`Listening on :${PORT} · storage: ${storage.kind} · mail: ${mailConfigured ? "gmail" : "console only"} · admin: ${ADMIN_PASSWORD ? "on" : "off"}`));
