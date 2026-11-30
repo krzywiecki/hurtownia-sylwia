@@ -246,7 +246,7 @@ CARDS = [
      "Świeże zioła", "Bazylia, mięta, tymianek, rozmaryn – cięte w pęczkach i w doniczkach."),
     ("jarmuz.webp", "Pęczek jarmużu", 802, 803,
      "Sałaty i liście", "Jarmuż, sałaty, szpinak, rukola i inne zielone liście dla kuchni restauracyjnych, barów sałatkowych i cateringu."),
-    ("bakalie.webp", "Suszone owoce: morele, daktyle, śliwki, jagody goji, żurawina", 1080, 612,
+    ("bakalie.webp", "Bakalie i suszone owoce: morele, daktyle, śliwki, rodzynki, jabłka, goji, orzechy włoskie i migdały", 1080, 612,
      "Bakalie i suszone owoce", "Morele, daktyle, śliwki, figi, żurawina, goji i orzechy."),
     ("lawenda.webp", "Lawenda w doniczce", 802, 740,
      "Rośliny w doniczkach", "Sezonowo: lawenda i zioła doniczkowe – dla sklepów, kwiaciarni i marketów."),
@@ -310,7 +310,7 @@ def gallery(wide='<img src="img/flota.webp" alt="Samochody dostawcze Hurtowni Sy
     return f'''<div class="gallery">
         <figure class="g-tall"><img src="img/rozmaryn.webp" alt="Rozmaryn w doniczce" loading="lazy"></figure>
         <figure><img src="img/lawenda.webp" alt="Lawenda w doniczce" loading="lazy"></figure>
-        <figure><img src="img/miechunka.webp" alt="Miechunka (physalis) w opakowaniu" loading="lazy"></figure>
+        <figure><img src="img/miechunka-opakowanie.webp" alt="Miechunka (physalis) w opakowaniu" loading="lazy"></figure>
         <figure class="g-wide">{wide}</figure>
         <figure><img src="img/jarmuz.webp" alt="Pęczek jarmużu" loading="lazy"></figure>
         <figure><img src="img/mieta.webp" alt="Pęczek świeżej mięty" loading="lazy"></figure>
@@ -745,7 +745,7 @@ kontakt = page_head("Zapraszamy", "Kontakt",
           </li>
           <li>
             <span class="ci-icon">{PHONE_SVG}</span>
-            <div><strong>Telefon</strong><a href="tel:+48782272727">+48 782 272 727</a></div>
+            <div><strong>Telefon</strong><span class="ci-person"><span class="avatar" aria-hidden="true">DB</span>Dominika Bystra-Pitwor</span><a href="tel:+48782272727">+48 782 272 727</a></div>
           </li>
           <li>
             <span class="ci-icon">{MAIL_SVG}</span>
