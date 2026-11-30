@@ -3,7 +3,7 @@
 // Local dev (no SPACES_* env): the .data/ folder, served at /media.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { S3Client, GetObjectCommand, PutObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, GetObjectCommand, PutObjectCommand, DeleteObjectCommand, ListObjectsV2Command } from "@aws-sdk/client-s3";
 
 const { SPACES_KEY, SPACES_SECRET, SPACES_BUCKET, SPACES_REGION, SPACES_CDN_URL } = process.env;
 const PREFIX = (process.env.SPACES_PREFIX || "").replace(/\/?$/, "/").replace(/^\/$/, "");
@@ -44,6 +44,17 @@ function spaces() {
     async remove(key) {
       await s3.send(new DeleteObjectCommand({ Bucket: SPACES_BUCKET, Key: k(key) }));
     },
+    // Keys (without PREFIX) under a folder, e.g. list("orders/2026-11/").
+    async list(folder) {
+      const keys = [];
+      let ContinuationToken;
+      do {
+        const r = await s3.send(new ListObjectsV2Command({ Bucket: SPACES_BUCKET, Prefix: k(folder), ContinuationToken }));
+        for (const o of r.Contents || []) keys.push(o.Key.slice(PREFIX.length));
+        ContinuationToken = r.IsTruncated ? r.NextContinuationToken : undefined;
+      } while (ContinuationToken);
+      return keys;
+    },
   };
 }
 
@@ -72,6 +83,10 @@ function local() {
       return `/media/${key}`;
     },
     async remove(key) { await fs.rm(file(key), { force: true }); },
+    async list(folder) {
+      try { return (await fs.readdir(file(folder))).map(f => folder + f); }
+      catch (e) { if (e.code === "ENOENT") return []; throw e; }
+    },
   };
 }
 

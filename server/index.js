@@ -160,6 +160,23 @@ app.put("/api/admin/products", express.json({ limit: "1mb" }), async (req, res) 
   res.json(catalog);
 });
 
+// Orders of one month (YYYY-MM), newest first. Order files never change, so they're cached.
+const orderCache = new Map();
+app.get("/api/admin/orders", async (req, res) => {
+  const month = /^\d{4}-\d{2}$/.test(req.query.month ?? "") ? req.query.month : new Date().toISOString().slice(0, 7);
+  try {
+    const keys = (await storage.list(`orders/${month}/`)).filter(k => k.endsWith(".json"));
+    const orders = await Promise.all(keys.map(async k => {
+      if (!orderCache.has(k)) orderCache.set(k, await storage.readJSON(k));
+      return orderCache.get(k);
+    }));
+    res.json({ month, orders: orders.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt)) });
+  } catch (e) {
+    console.error("orders list failed", e);
+    res.status(500).json({ error: "Nie udało się wczytać zamówień." });
+  }
+});
+
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024, files: 1 } });
 app.post("/api/admin/upload", upload.single("photo"), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: "Brak pliku" });
