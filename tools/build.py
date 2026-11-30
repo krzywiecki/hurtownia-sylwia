@@ -22,6 +22,7 @@ CAL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H
 FB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8z"/></svg>'
 
 CUR = ' aria-current="page"'
+AVATAR_DB = 'DB'  # later: '<img src="img/dominika.webp" alt="">'
 WA_URL = "https://wa.me/48782272727"
 EMAIL = "fhtbystry@o2.pl"
 MAIL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>'
@@ -492,6 +493,10 @@ home = f'''
         <p class="hand">Zapraszamy</p>
         <h2>Hurtownia przy Bydgoskiej</h2>
         <p class="muted">Legnica, ul. Bydgoska 18. Odbierz zamówienie w hurtowni albo zadzwoń i zamów z dostawą.</p>
+        <div class="person">
+          <span class="avatar avatar-lg" aria-hidden="true">{AVATAR_DB}</span>
+          <div><strong>Dominika Bystra-Pitwor</strong><a href="tel:+48782272727">+48 782 272 727</a></div>
+        </div>
         <div class="contact-cta">
           <a href="kontakt.html" class="btn btn-red">Kontakt i dojazd</a>
           <a href="{FB_URL}" class="btn btn-ghost" target="_blank" rel="noopener">{FB_SVG} Facebook</a>
@@ -733,7 +738,7 @@ kontakt = page_head("Zapraszamy", "Kontakt",
           </li>
           <li>
             <span class="ci-icon">{PHONE_SVG}</span>
-            <div><strong>Telefon</strong><span class="ci-person"><span class="avatar" aria-hidden="true">DB</span>Dominika Bystra-Pitwor</span><a href="tel:+48782272727">+48 782 272 727</a></div>
+            <div><strong>Telefon</strong><span class="ci-person"><span class="avatar" aria-hidden="true">{AVATAR_DB}</span>Dominika Bystra-Pitwor</span><a href="tel:+48782272727">+48 782 272 727</a></div>
           </li>
           <li>
             <span class="ci-icon">{MAIL_SVG}</span>
