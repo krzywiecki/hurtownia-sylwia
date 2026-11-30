@@ -1,0 +1,181 @@
+// Hurtownia Sylwia – site, ordering app API and /admin.
+import crypto from "node:crypto";
+import fs from "node:fs/promises";
+import path from "node:path";
+import express from "express";
+import multer from "multer";
+import sharp from "sharp";
+import { storage, ownedKey } from "./storage.js";
+import { sendOrderMail, mailConfigured } from "./mail.js";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const PORT = process.env.PORT || 8080;
+const { ADMIN_USER = "admin", ADMIN_PASSWORD } = process.env;
+
+// ---------- catalog (products.json, kept in memory) ----------
+const KEY = "products.json";
+let catalog = await storage.readJSON(KEY);
+if (!catalog) {
+  catalog = JSON.parse(await fs.readFile(path.join(ROOT, "data/products.json"), "utf8"));
+  await storage.writeJSON(KEY, catalog);
+  console.log(`Seeded ${KEY} in ${storage.kind} storage from data/products.json`);
+}
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l")
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "produkt";
+
+function cleanProducts(list) {
+  if (!Array.isArray(list) || list.length > 1000) throw new Error("Nieprawidłowa lista produktów");
+  const cats = new Set(catalog.categories.map(c => c.id));
+  const ids = new Set();
+  return list.map(p => {
+    const name = String(p.name ?? "").trim().slice(0, 80);
+    if (!name) throw new Error("Każdy produkt musi mieć nazwę");
+    if (!cats.has(p.cat)) throw new Error(`${name}: nieznana kategoria`);
+    if (!catalog.units.includes(p.unit)) throw new Error(`${name}: nieznana jednostka`);
+    const img = String(p.img ?? "").trim();
+    if (img && !(img.startsWith("/") && !img.startsWith("//")) && !ownedKey(img)) throw new Error(`${name}: nieprawidłowy adres zdjęcia`);
+    let id = /^[a-z0-9-]{1,40}$/.test(p.id ?? "") ? p.id : slug(name);   // ids never change once created
+    if (ids.has(id)) { let n = 2; while (ids.has(`${id}-${n}`)) n++; id = `${id}-${n}`; }
+    ids.add(id);
+    const out = { id, cat: p.cat, name, emoji: String(p.emoji ?? "").trim().slice(0, 8) || "🥬", img, unit: p.unit };
+    if (p.peeled) out.peeled = true;
+    return out;
+  });
+}
+
+// Product list on asortyment.html – rendered from the live catalog (same markup as tools/build.py).
+function productListHtml() {
+  return catalog.categories.map(c => {
+    const items = catalog.products.filter(p => p.cat === c.id);
+    if (!items.length) return "";
+    const tiles = items.map(p => `
+          <figure class="pl-item">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : `<span class="pl-emoji" aria-hidden="true">${esc(p.emoji)}</span>`}${p.peeled ? '<span class="pl-badge">obrane</span>' : ""}<figcaption>${esc(p.name)}</figcaption></figure>`).join("");
+    return `
+      <h3 class="pl-cat">${c.id === "obrane" ? "Warzywa obierane" : esc(c.name)}</h3>
+      <div class="pl-grid">${tiles}
+      </div>`;
+  }).join("");
+}
+
+// ---------- app ----------
+const app = express();
+app.disable("x-powered-by");
+app.set("trust proxy", 1);
+
+// ---- public API ----
+app.get("/api/products", (req, res) => {
+  res.set("Cache-Control", "no-cache");
+  res.json(catalog);
+});
+
+const recent = new Map(); // ip -> timestamps, simple anti-spam
+function rateLimited(ip) {
+  const now = Date.now(), list = (recent.get(ip) || []).filter(t => now - t < 10 * 60_000);
+  list.push(now); recent.set(ip, list);
+  return list.length > 10;
+}
+
+app.post("/api/orders", express.json({ limit: "100kb" }), async (req, res) => {
+  if (rateLimited(req.ip)) return res.status(429).json({ error: "Za dużo zamówień w krótkim czasie. Zadzwoń do nas." });
+  const b = req.body || {};
+  const byId = Object.fromEntries(catalog.products.map(p => [p.id, p]));
+  const company = String(b.company ?? "").trim().slice(0, 120);
+  if (!company) return res.status(400).json({ error: "Podaj nazwę lokalu / firmy." });
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(b.delivery ?? "")) return res.status(400).json({ error: "Wybierz dzień dostawy." });
+  const items = (Array.isArray(b.items) ? b.items : []).slice(0, 300)
+    .filter(i => byId[i?.id] && Number(i.qty) > 0 && Number(i.qty) <= 100000)
+    .map(i => ({ id: i.id, name: byId[i.id].name, unit: byId[i.id].unit, qty: +Number(i.qty).toFixed(2), note: String(i.note ?? "").trim().slice(0, 200) }));
+  if (!items.length) return res.status(400).json({ error: "Zamówienie jest puste." });
+
+  const now = new Date();
+  const order = {
+    id: `${now.toISOString().slice(0, 10).replace(/-/g, "")}-${crypto.randomBytes(3).toString("hex")}`,
+    createdAt: now.toISOString(),
+    company, phone: String(b.phone ?? "").trim().slice(0, 30),
+    delivery: b.delivery, time: String(b.time ?? "").slice(0, 10), note: String(b.note ?? "").trim().slice(0, 1000),
+    items,
+  };
+  // Keep a copy first – if the e-mail fails, the order is still recoverable.
+  try { await storage.writeJSON(`orders/${order.createdAt.slice(0, 7)}/${order.id}.json`, order); }
+  catch (e) { console.error("order save failed", e); }
+  try {
+    await sendOrderMail(order);
+  } catch (e) {
+    console.error("order mail failed", order.id, e);
+    return res.status(502).json({ error: "Nie udało się wysłać zamówienia. Spróbuj ponownie albo zadzwoń: 782 272 727." });
+  }
+  res.json({ ok: true, id: order.id });
+});
+
+// ---- admin (HTTP Basic auth) ----
+function adminAuth(req, res, next) {
+  if (!ADMIN_PASSWORD) return res.status(503).send("Panel wyłączony: ustaw ADMIN_PASSWORD.");
+  const [user, pass] = Buffer.from((req.get("authorization") || "").replace(/^Basic /, ""), "base64").toString().split(/:(.*)/s);
+  const same = (a, b) => { const x = Buffer.from(a || ""), y = Buffer.from(b); return x.length === y.length && crypto.timingSafeEqual(x, y); };
+  if (same(user, ADMIN_USER) & same(pass, ADMIN_PASSWORD)) return next();
+  res.set("WWW-Authenticate", 'Basic realm="Hurtownia Sylwia admin", charset="UTF-8"').status(401).send("Wymagane logowanie.");
+}
+// Admin API calls must carry this header: browsers can't add it cross-site without CORS, which blocks CSRF.
+const sameOrigin = (req, res, next) => req.get("x-admin") === "1" ? next() : res.status(403).json({ error: "forbidden" });
+
+app.use("/admin", adminAuth, express.static(path.join(ROOT, "admin"), { cacheControl: false, setHeaders: r => r.set("Cache-Control", "no-store") }));
+app.use("/api/admin", adminAuth, sameOrigin);
+
+app.put("/api/admin/products", express.json({ limit: "1mb" }), async (req, res) => {
+  let products;
+  try { products = cleanProducts(req.body?.products); }
+  catch (e) { return res.status(400).json({ error: e.message }); }
+  const before = catalog;
+  const next = { ...catalog, products };
+  await storage.writeJSON(KEY, next);
+  await storage.writeJSON(`backups/products-${new Date().toISOString().replace(/[:.]/g, "-")}.json`, before).catch(e => console.error("backup failed", e));
+  catalog = next;
+  // Remove uploaded photos that no product uses any more.
+  const used = new Set(products.map(p => p.img));
+  for (const p of before.products) {
+    const k = ownedKey(p.img);
+    if (k && !used.has(p.img)) storage.remove(k).catch(e => console.error("image delete failed", k, e));
+  }
+  res.json(catalog);
+});
+
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024, files: 1 } });
+app.post("/api/admin/upload", upload.single("photo"), async (req, res) => {
+  if (!req.file) return res.status(400).json({ error: "Brak pliku" });
+  try {
+    const buf = await sharp(req.file.buffer).rotate()
+      .resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 80 }).toBuffer();
+    const name = slug(String(req.body?.name || "zdjecie"));
+    const url = await storage.putImage(`products/${name}-${Date.now().toString(36)}.webp`, buf);
+    res.json({ url });
+  } catch (e) {
+    console.error("upload failed", e);
+    res.status(400).json({ error: "To nie wygląda na zdjęcie (JPG, PNG, WEBP, HEIC)." });
+  }
+});
+
+// ---- local photo storage (dev only) ----
+if (storage.kind === "local") app.use("/media", express.static(storage.root, { maxAge: "1h" }));
+
+// ---- site ----
+const htmlPage = /^\/([a-z0-9-]+\.html)?$/;
+app.get(htmlPage, async (req, res, next) => {
+  const file = req.path === "/" ? "index.html" : req.path.slice(1);
+  let html;
+  try { html = await fs.readFile(path.join(ROOT, file), "utf8"); } catch { return next(); }
+  if (file === "asortyment.html") {
+    html = html.replace(/(<!--products:start-->)[\s\S]*?(<!--products:end-->)/, `$1${productListHtml()}\n      $2`);
+  }
+  res.set("Cache-Control", "no-cache").type("html").send(html);
+});
+
+const pub = { maxAge: "1h", setHeaders: (res, p) => { if (/\.(html|webmanifest)$|sw\.js$/.test(p)) res.set("Cache-Control", "no-cache"); } };
+for (const dir of ["css", "fonts", "img", "js", "zamow", "certyfikaty"]) app.use(`/${dir}`, express.static(path.join(ROOT, dir), pub));
+for (const f of ["robots.txt", "sitemap.xml"]) app.get(`/${f}`, (req, res) => res.sendFile(path.join(ROOT, f)));
+
+app.use((req, res) => res.status(404).type("html").send('<!doctype html><meta charset="utf-8"><title>Nie znaleziono</title><p style="font-family:sans-serif;padding:40px">Nie ma takiej strony. <a href="/">Wróć na stronę główną</a>.</p>'));
+
+app.listen(PORT, () => console.log(`Listening on :${PORT} · storage: ${storage.kind} · mail: ${mailConfigured ? "gmail" : "console only"} · admin: ${ADMIN_PASSWORD ? "on" : "off"}`));

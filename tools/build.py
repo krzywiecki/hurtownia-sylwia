@@ -391,35 +391,23 @@ PEELED = f'''
   </section>'''
 
 
-def app_products():
-    """Reads categories/products from zamow/products.js (single source of truth)."""
-    import re
-    js = (OUT / "zamow" / "products.js").read_text(encoding="utf-8")
-    cats = re.findall(r'\{ id: "(\w+)", name: "([^"]+)", icon:', js)
-    prods = []
-    for line in js.splitlines():
-        m = re.search(r'cat: "(\w+)", name: "([^"]+)".*?img: "([^"]+)"', line)
-        if m:
-            img = m.group(3)
-            img = img[3:] if img.startswith("../") else "zamow/" + img
-            prods.append((m.group(1), m.group(2), img, "peeled: true" in line))
-    return cats, prods
-
-
 def product_list():
-    cats, prods = app_products()
+    """Product tiles from data/products.json (seed catalog). On the live site the server
+    re-renders the part between the products:start/end markers from the admin-edited catalog."""
+    import html
+    data = json.loads((OUT / "data" / "products.json").read_text(encoding="utf-8"))
     out = []
-    for cid, cname in cats:
-        items = [p for p in prods if p[0] == cid]
+    for c in data["categories"]:
+        items = [p for p in data["products"] if p["cat"] == c["id"]]
         if not items:
             continue
         tiles = "".join(f'''
-          <figure class="pl-item"><img src="{img}" alt="{name}" loading="lazy">{'<span class="pl-badge">obrane</span>' if peeled else ""}<figcaption>{name}</figcaption></figure>''' for _, name, img, peeled in items)
+          <figure class="pl-item">{f'<img src="{html.escape(p["img"])}" alt="{html.escape(p["name"])}" loading="lazy">' if p.get("img") else f'<span class="pl-emoji" aria-hidden="true">{p["emoji"]}</span>'}{'<span class="pl-badge">obrane</span>' if p.get("peeled") else ""}<figcaption>{html.escape(p["name"])}</figcaption></figure>''' for p in items)
         out.append(f'''
-      <h3 class="pl-cat">{"Warzywa obierane" if cid == "obrane" else cname}</h3>
+      <h3 class="pl-cat">{"Warzywa obierane" if c["id"] == "obrane" else html.escape(c["name"])}</h3>
       <div class="pl-grid">{tiles}
       </div>''')
-    return "".join(out)
+    return "<!--products:start-->" + "".join(out) + "\n      <!--products:end-->"
 
 
 def features():

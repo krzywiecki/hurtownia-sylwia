@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Panel – Hurtownia Sylwia</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="top">
+    <img src="/img/favicon.svg" alt="" width="28" height="34">
+    <h1>Produkty</h1>
+    <a href="/zamow/" target="_blank" rel="noopener" class="link">Aplikacja ↗</a>
+    <a href="/asortyment.html" target="_blank" rel="noopener" class="link">Asortyment ↗</a>
+  </header>
+
+  <main id="list"><p class="muted">Wczytywanie…</p></main>
+
+  <div class="savebar" id="savebar" hidden>
+    <span id="savemsg">Masz niezapisane zmiany</span>
+    <button type="button" class="btn ghost" id="undo">Cofnij</button>
+    <button type="button" class="btn primary" id="save">Zapisz zmiany</button>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

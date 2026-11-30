@@ -1,0 +1,30 @@
+# DigitalOcean App Platform spec. Apply with: doctl apps update <APP_ID> --spec .do/app.yaml
+# (or recreate the component as a Web Service in the dashboard with the same settings).
+# Secrets (type: SECRET) are left empty here – set their values in the dashboard, never in git.
+name: hurtownia-sylwia
+region: fra
+services:
+  - name: web
+    github:
+      repo: krzywiecki/hurtownia-sylwia
+      branch: main
+      deploy_on_push: true
+    environment_slug: node-js
+    build_command: npm ci --omit=dev
+    run_command: npm start
+    http_port: 8080
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    health_check:
+      http_path: /api/products
+    envs:
+      - { key: ADMIN_USER, value: admin, scope: RUN_TIME }
+      - { key: ADMIN_PASSWORD, type: SECRET, scope: RUN_TIME }
+      - { key: GMAIL_USER, scope: RUN_TIME }
+      - { key: GMAIL_APP_PASSWORD, type: SECRET, scope: RUN_TIME }
+      - { key: ORDER_EMAIL_TO, value: dominikkrzywiecki@gmail.com, scope: RUN_TIME }
+      - { key: SPACES_REGION, value: fra1, scope: RUN_TIME }
+      - { key: SPACES_BUCKET, scope: RUN_TIME }
+      - { key: SPACES_CDN_URL, scope: RUN_TIME }
+      - { key: SPACES_KEY, type: SECRET, scope: RUN_TIME }
+      - { key: SPACES_SECRET, type: SECRET, scope: RUN_TIME }

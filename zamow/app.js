@@ -1,8 +1,26 @@
-/* Hurtownia Sylwia – client ordering PWA (no backend yet: orders are stored on the device). */
-(() => {
+/* Hurtownia Sylwia – client ordering PWA. Catalog from /api/products, orders sent to /api/orders
+   (e-mailed to the shop); order history stays on the device. */
+(async () => {
   "use strict";
 
-  const KEY = { orders: "sylwia.orders.v1", cart: "sylwia.cart.v1", profile: "sylwia.profile.v1" };
+  const KEY = { orders: "sylwia.orders.v1", cart: "sylwia.cart.v1", profile: "sylwia.profile.v1", catalog: "sylwia.catalog.v1" };
+
+  // ---------- catalog (managed in /admin) ----------
+  let catalog;
+  try {
+    const r = await fetch("/api/products", { cache: "no-cache" });
+    if (!r.ok) throw new Error(r.status);
+    catalog = await r.json();
+    try { localStorage.setItem(KEY.catalog, JSON.stringify(catalog)); } catch { /* storage unavailable */ }
+  } catch {
+    try { catalog = JSON.parse(localStorage.getItem(KEY.catalog)); } catch { /* none saved */ }
+  }
+  if (!catalog?.products) {
+    document.getElementById("view").innerHTML = `<h1>Brak połączenia</h1><p class="muted">Nie udało się wczytać listy produktów. Sprawdź internet i odśwież stronę albo zadzwoń: <a href="tel:+48782272727">782 272 727</a>.</p>`;
+    return;
+  }
+  const PRODUCTS = catalog.products, CATEGORIES = catalog.categories;
+
   const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
   const $view = document.getElementById("view");
   const $bar = document.getElementById("cartbar");
@@ -15,7 +33,7 @@
 
   let orders = load(KEY.orders, []);          // newest first
   let cart = load(KEY.cart, { items: {}, delivery: null, time: "8:00", note: "" });
-  let profile = load(KEY.profile, { company: "" });
+  let profile = { company: "", phone: "", ...load(KEY.profile, {}) };
   const persistCart = () => { save(KEY.cart, cart); renderBar(); };
 
   // ---------- helpers ----------
@@ -195,7 +213,8 @@
       <label class="field"><span>Od której godziny ktoś będzie na miejscu?</span>
         <select id="dtime">${hours.map(h => `<option ${h === cart.time ? "selected" : ""}>${h}</option>`).join("")}</select></label>
       <label class="field"><span>Uwagi do zamówienia</span><textarea id="dnote" rows="2" placeholder="np. wejście od zaplecza">${esc(cart.note)}</textarea></label>
-      <label class="field"><span>Nazwa lokalu / firmy</span><input id="dcomp" autocomplete="organization" placeholder="np. Berlin Doner Kebap, Galeria Piastów" value="${esc(profile.company)}"></label>
+      <label class="field"><span>Nazwa lokalu / firmy</span><input id="dcomp" autocomplete="organization" placeholder="np. Berlin Doner Kebap, Galeria Piastów" value="${esc(profile.company)}" required></label>
+      <label class="field"><span>Telefon do kontaktu <small class="muted">(opcjonalnie)</small></span><input id="dphone" type="tel" autocomplete="tel" placeholder="np. 600 100 200" value="${esc(profile.phone)}"></label>
 
       <div class="price-note"><b>Ceny ustalamy indywidualnie</b> – każdy klient ma swój cennik.</div>
       <button class="btn btn-red" data-act="submit" style="margin-top:12px">Wyślij zamówienie ✓</button>
@@ -205,6 +224,7 @@
     $view.querySelector("#dtime").addEventListener("change", e => { cart.time = e.target.value; persistCart(); });
     $view.querySelector("#dnote").addEventListener("input", e => { cart.note = e.target.value; persistCart(); });
     $view.querySelector("#dcomp").addEventListener("input", e => { profile.company = e.target.value.trim(); save(KEY.profile, profile); });
+    $view.querySelector("#dphone").addEventListener("input", e => { profile.phone = e.target.value.trim(); save(KEY.profile, profile); });
   }
 
   function renderOrder(id) {
@@ -212,7 +232,7 @@
     if (!o) { location.hash = "#/"; return; }
     const fresh = justSent === id;
     const d = fromIso(o.delivery);
-    $view.innerHTML = `${fresh ? `<div class="done-icon" aria-hidden="true">✓</div><h1 class="center">Zamówienie zapisane!</h1>
+    $view.innerHTML = `${fresh ? `<div class="done-icon" aria-hidden="true">✓</div><h1 class="center">Zamówienie wysłane!</h1>
         <p class="center muted">Dziękujemy. Dostawa: <b>${dayName(d)} ${dateShort(d)}</b>, od godz. ${o.time}.</p>`
       : `<a href="#/" class="back">‹ Start</a><h1>Zamówienie z ${dateShort(new Date(o.createdAt))}</h1>
         <p class="muted" style="margin-top:0">Dostawa: ${dayName(d)} ${dateShort(d)}, od godz. ${o.time}</p>`}
@@ -351,23 +371,36 @@
       return;
     }
     if (act === "clear" && confirm("Wyczyścić cały koszyk?")) { cart.items = {}; persistCart(); renderCart(); }
-    if (act === "submit") submit();
+    if (act === "submit") submit(t);
   });
 
-  function submit() {
+  async function submit(btn) {
     const lines = cartLines();
-    if (!lines.length) return;
+    if (!lines.length || btn.disabled) return;
+    if (!profile.company) {
+      toast("Podaj nazwę lokalu / firmy");
+      const f = $view.querySelector("#dcomp"); f.scrollIntoView({ block: "center" }); f.focus();
+      return;
+    }
     const o = {
-      id: Date.now().toString(36),
       createdAt: new Date().toISOString(),
-      client: CLIENT.name,
-      company: profile.company,
+      company: profile.company, phone: profile.phone,
       delivery: cart.delivery, time: cart.time, note: cart.note.trim(),
       items: lines.map(([id, it]) => ({ id, name: byId[id].name, unit: byId[id].unit, qty: it.qty, note: it.note })),
-      pricing: "individual",   // prices per client price list – set by the wholesaler
-      status: "zapisane",
     };
-    // TODO: POST to backend when accounts/API exist. For now orders live on this device.
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Wysyłanie…";
+    try {
+      const r = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(res.error || "Nie udało się wysłać zamówienia.");
+      o.id = res.id;
+    } catch (e) {
+      btn.disabled = false; btn.textContent = label;
+      alert(e instanceof TypeError ? "Brak połączenia z internetem. Koszyk jest zapisany – spróbuj za chwilę." : e.message);
+      return;
+    }
+    o.status = "wysłane";
     orders.unshift(o);
     save(KEY.orders, orders);
     cart = { items: {}, delivery: null, time: cart.time, note: "" };
