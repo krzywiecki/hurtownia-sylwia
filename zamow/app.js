@@ -220,7 +220,16 @@
       <button class="btn btn-red" data-act="submit" style="margin-top:12px">Wyślij zamówienie ✓</button>
       <button class="btn btn-light" data-act="clear" style="margin-top:10px">Wyczyść koszyk</button>`;
 
-    $view.querySelector("#dday").addEventListener("change", e => { if (e.target.value) { cart.delivery = e.target.value; persistCart(); renderCart(); } });
+    // Typing a date fires "change" for every digit (year 0002, 0020…) – accept only a real, future date
+    // and don't re-render while typing, or the field would be cleared.
+    const $dday = $view.querySelector("#dday");
+    const validDay = v => /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= iso(addDays(1)) && v <= iso(addDays(365));
+    $dday.addEventListener("change", () => {
+      if (!validDay($dday.value)) return;
+      cart.delivery = $dday.value; persistCart();
+      $view.querySelectorAll("[data-day]").forEach(b => b.setAttribute("aria-pressed", b.dataset.day === cart.delivery));
+    });
+    $dday.addEventListener("blur", () => { if ($dday.value && !validDay($dday.value)) { toast("Wybierz dzień od jutra"); renderCart(); } });
     $view.querySelector("#dtime").addEventListener("change", e => { cart.time = e.target.value; persistCart(); });
     $view.querySelector("#dnote").addEventListener("input", e => { cart.note = e.target.value; persistCart(); });
     $view.querySelector("#dcomp").addEventListener("input", e => { profile.company = e.target.value.trim(); save(KEY.profile, profile); });
