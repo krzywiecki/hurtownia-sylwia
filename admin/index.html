@@ -10,21 +10,19 @@
 </head>
 <body>
   <header class="top">
-    <img src="/img/favicon.svg" alt="" width="28" height="34">
-    <h1>Produkty</h1>
-    <a href="/zamow/" target="_blank" rel="noopener" class="link">Aplikacja ↗</a>
-    <a href="/asortyment.html" target="_blank" rel="noopener" class="link">Asortyment ↗</a>
+    <h1>Nasze produkty</h1>
+    <span id="status" class="status" role="status" aria-live="polite"></span>
   </header>
 
-  <main id="list"><p class="muted">Wczytywanie…</p></main>
+  <main>
+    <p class="intro">Tu zmienisz produkty widoczne na stronie i w aplikacji do zamówień.
+      Wszystko <strong>zapisuje się samo</strong>.</p>
+    <nav id="cats" class="cats" aria-label="Działy"></nav>
+    <div id="list"><p class="muted">Wczytywanie…</p></div>
+  </main>
 
-  <div class="savebar" id="savebar" hidden>
-    <span id="savemsg">Masz niezapisane zmiany</span>
-    <button type="button" class="btn ghost" id="undo">Cofnij</button>
-    <button type="button" class="btn primary" id="save">Zapisz zmiany</button>
-  </div>
   <input type="file" id="file" accept="image/*" hidden>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="alert"></div>
 
   <script src="admin.js"></script>
 </body>
