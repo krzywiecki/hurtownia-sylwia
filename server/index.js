@@ -28,9 +28,23 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l")
   .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "produkt";
 
-function cleanProducts(list) {
+function cleanCategories(list) {
+  if (!Array.isArray(list) || !list.length || list.length > 50) throw new Error("Nieprawidłowa lista działów");
+  const ids = new Set();
+  return list.map(c => {
+    const name = String(c.name ?? "").trim().slice(0, 40);
+    if (!name) throw new Error("Każdy dział musi mieć nazwę");
+    let id = /^[a-z0-9-]{1,40}$/.test(c.id ?? "") ? c.id : slug(name);   // ids never change once created
+    if (id === "fav") id = "fav-1";   // reserved by the ordering app ("Twoje produkty")
+    if (ids.has(id)) { let n = 2; while (ids.has(`${id}-${n}`)) n++; id = `${id}-${n}`; }
+    ids.add(id);
+    return { id, name, icon: String(c.icon ?? "").trim().slice(0, 8) || "🛒" };
+  });
+}
+
+function cleanProducts(list, categories) {
   if (!Array.isArray(list) || list.length > 1000) throw new Error("Nieprawidłowa lista produktów");
-  const cats = new Set(catalog.categories.map(c => c.id));
+  const cats = new Set(categories.map(c => c.id));
   const ids = new Set();
   return list.map(p => {
     const name = String(p.name ?? "").trim().slice(0, 80);
@@ -127,11 +141,13 @@ app.use("/admin", adminAuth, express.static(path.join(ROOT, "admin"), { cacheCon
 app.use("/api/admin", adminAuth, sameOrigin);
 
 app.put("/api/admin/products", express.json({ limit: "1mb" }), async (req, res) => {
-  let products;
-  try { products = cleanProducts(req.body?.products); }
-  catch (e) { return res.status(400).json({ error: e.message }); }
+  let products, categories;
+  try {
+    categories = req.body?.categories === undefined ? catalog.categories : cleanCategories(req.body.categories);
+    products = cleanProducts(req.body?.products, categories);
+  } catch (e) { return res.status(400).json({ error: e.message }); }
   const before = catalog;
-  const next = { ...catalog, products };
+  const next = { ...catalog, categories, products };
   await storage.writeJSON(KEY, next);
   await storage.writeJSON(`backups/products-${new Date().toISOString().replace(/[:.]/g, "-")}.json`, before).catch(e => console.error("backup failed", e));
   catalog = next;
