@@ -104,6 +104,11 @@
     } else {
       html += `<p class="muted center" style="margin-top:28px">Twoje zamówienia pojawią się tutaj.<br>Następnym razem wystarczy jedno kliknięcie, żeby zamówić to samo.</p>`;
     }
+    const th = window.siteTheme ? siteTheme.get() : "light";
+    html += `<div class="theme"><div class="muted small">Motyw</div><div class="seg" role="group" aria-label="Motyw aplikacji">
+      ${[["light", "Jasny"], ["dark", "Ciemny"], ["system", "Systemowy"]].map(([v, l]) =>
+        `<button type="button" data-theme-set="${v}" aria-pressed="${th === v}">${l}</button>`).join("")}
+    </div></div>`;
     $view.innerHTML = html;
   }
 

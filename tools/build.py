@@ -50,6 +50,18 @@ def social(cls="social"):
 
 
 PAGES = []
+# Theme: set <html data-theme> before first paint (light default; "dark" or "system" from localStorage).
+THEME_HEAD = ("(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}"
+              "var d=t==='dark'||(t==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);"
+              "document.documentElement.setAttribute('data-theme',d?'dark':'light')})()")
+THEME_SWITCH = ('<div class="theme-switch" role="group" aria-label="Motyw strony">'
+                '<span class="theme-label">Motyw:</span>'
+                '<button type="button" data-theme-set="light" aria-pressed="true">Jasny</button>'
+                '<button type="button" data-theme-set="dark" aria-pressed="false">Ciemny</button>'
+                '<button type="button" data-theme-set="system" aria-pressed="false">Systemowy</button>'
+                '</div>')
+
+
 def page(file, title, desc, body, og_image="img/hero-warzywa.webp"):
     nav = "\n      ".join(
         f'<a href="{href}"{CUR if href == file else ""}>{label}</a>'
@@ -76,6 +88,8 @@ def page(file, title, desc, body, og_image="img/hero-warzywa.webp"):
   <meta property="og:image" content="{SITE}/{og_image}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>{THEME_HEAD}</script>
+  <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {{
@@ -109,7 +123,8 @@ def page(file, title, desc, body, og_image="img/hero-warzywa.webp"):
 <header class="site-header">
   <div class="wrap header-inner">
     <a href="index.html" class="brand" aria-label="Hurtownia Sylwia – strona główna">
-      <img src="img/logo.svg" alt="Sylwia – hurtownia warzyw i owoców z Legnicy" width="210" height="94">
+      <img src="img/logo.svg" alt="Sylwia – hurtownia warzyw i owoców z Legnicy" width="210" height="94" class="logo-light">
+      <img src="img/logo-white.svg" alt="Sylwia – hurtownia warzyw i owoców z Legnicy" width="210" height="94" class="logo-dark">
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -152,6 +167,7 @@ def page(file, title, desc, body, og_image="img/hero-warzywa.webp"):
   </div>
   <div class="wrap footer-bottom">
     <p>© <span id="year">2026</span> Hurtownia Sylwia · warzywa i owoce z Legnicy · <a href="polityka-prywatnosci.html">Polityka prywatności</a> · <a href="#" data-cookie-settings>Ustawienia cookies</a></p>
+    {THEME_SWITCH}
   </div>
 </footer>
 
@@ -173,6 +189,7 @@ def page(file, title, desc, body, og_image="img/hero-warzywa.webp"):
   document.querySelectorAll('[data-soon]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
+<script src="js/theme.js" defer></script>
 <script src="js/cookies.js" defer></script>
 </body>
 </html>
