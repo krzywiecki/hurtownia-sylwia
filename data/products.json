@@ -641,7 +641,7 @@
       "cat": "warzywa",
       "name": "Kapusta czerwona",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/kapusta-czerwona.webp",
       "unit": "kg",
       "featured": true
     },
@@ -666,7 +666,7 @@
       "cat": "warzywa",
       "name": "Kapusta pekińska",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/kapusta-pekinska.webp",
       "unit": "kg",
       "featured": true
     },
@@ -683,7 +683,7 @@
       "cat": "warzywa",
       "name": "Kapusta włoska",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/kapusta-wloska.webp",
       "unit": "kg",
       "featured": true
     },
@@ -692,7 +692,7 @@
       "cat": "warzywa",
       "name": "Karczochy świeże",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/karczochy.webp",
       "unit": "kg",
       "featured": true
     },
