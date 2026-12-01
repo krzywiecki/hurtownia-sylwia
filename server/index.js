@@ -282,7 +282,7 @@ app.post("/api/admin/upload", upload.single("photo"), async (req, res) => {
 if (storage.kind === "local") app.use("/media", express.static(storage.root, { maxAge: "1h" }));
 
 // ---- site ----
-app.get("/opinia", (req, res) => res.redirect(302, "https://share.google/wLlGO7ZyNysLmLhOh"));
+app.get("/opinia", (req, res) => res.redirect(302, "https://search.google.com/local/writereview?placeid=ChIJ8XX8RaUSD0cRr04WY6m689s"));
 
 const htmlPage = /^\/([a-z0-9-]+\.html)?$/;
 app.get(htmlPage, async (req, res, next) => {
