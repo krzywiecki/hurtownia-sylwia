@@ -188,6 +188,7 @@ app.post("/admin/logout", (req, res) => {
 app.get(["/admin/admin.css", "/admin/manifest.webmanifest"], (req, res) =>
   res.set("Cache-Control", "no-cache").sendFile(path.join(ROOT, "admin", path.basename(req.path))));
 app.use("/admin/icons", express.static(path.join(ROOT, "admin/icons"), { maxAge: "1d" }));
+app.use("/admin/splash", express.static(path.join(ROOT, "admin/splash"), { maxAge: "1d" }));
 
 app.use("/admin", adminAuth, express.static(path.join(ROOT, "admin"), { cacheControl: false, setHeaders: r => r.set("Cache-Control", "no-store") }));
 app.use("/api/admin", adminAuth, sameOrigin);
