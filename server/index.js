@@ -94,25 +94,35 @@ function rateLimited(ip) {
   return list.length > 10;
 }
 
-app.post("/api/orders", express.json({ limit: "100kb" }), async (req, res) => {
-  if (rateLimited(req.ip)) return res.status(429).json({ error: "Za dużo zamówień w krótkim czasie. Zadzwoń do nas." });
-  const b = req.body || {};
-  const byId = Object.fromEntries(catalog.products.map(p => [p.id, p]));
+// Validated order fields from a client. `known` = items of the order being edited, so products
+// removed from the catalog since can stay in an old order.
+function orderFields(b, known = []) {
+  b = b || {};
+  const byId = Object.fromEntries([...known, ...catalog.products].map(p => [p.id, p]));
   const company = String(b.company ?? "").trim().slice(0, 120);
-  if (!company) return res.status(400).json({ error: "Podaj nazwę lokalu / firmy." });
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(b.delivery ?? "")) return res.status(400).json({ error: "Wybierz dzień dostawy." });
+  if (!company) throw new Error("Podaj nazwę lokalu / firmy.");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(b.delivery ?? "")) throw new Error("Wybierz dzień dostawy.");
   const items = (Array.isArray(b.items) ? b.items : []).slice(0, 300)
     .filter(i => byId[i?.id] && Number(i.qty) > 0 && Number(i.qty) <= 100000)
     .map(i => ({ id: i.id, name: byId[i.id].name, unit: byId[i.id].unit, qty: +Number(i.qty).toFixed(2), note: String(i.note ?? "").trim().slice(0, 200) }));
-  if (!items.length) return res.status(400).json({ error: "Zamówienie jest puste." });
+  if (!items.length) throw new Error("Zamówienie jest puste.");
+  return {
+    company, phone: String(b.phone ?? "").trim().slice(0, 30),
+    delivery: b.delivery, time: String(b.time ?? "").slice(0, 10), note: String(b.note ?? "").trim().slice(0, 1000),
+    items,
+  };
+}
 
+app.post("/api/orders", express.json({ limit: "100kb" }), async (req, res) => {
+  if (rateLimited(req.ip)) return res.status(429).json({ error: "Za dużo zamówień w krótkim czasie. Zadzwoń do nas." });
+  let fields;
+  try { fields = orderFields(req.body); }
+  catch (e) { return res.status(400).json({ error: e.message }); }
   const now = new Date();
   const order = {
     id: `${now.toISOString().slice(0, 10).replace(/-/g, "")}-${crypto.randomBytes(3).toString("hex")}`,
     createdAt: now.toISOString(),
-    company, phone: String(b.phone ?? "").trim().slice(0, 30),
-    delivery: b.delivery, time: String(b.time ?? "").slice(0, 10), note: String(b.note ?? "").trim().slice(0, 1000),
-    items,
+    ...fields,
   };
   // Keep a copy first – if the e-mail fails, the order is still recoverable.
   try { await storage.writeJSON(`orders/${order.createdAt.slice(0, 7)}/${order.id}.json`, order); }
@@ -175,6 +185,34 @@ app.get("/api/admin/orders", async (req, res) => {
     console.error("orders list failed", e);
     res.status(500).json({ error: "Nie udało się wczytać zamówień." });
   }
+});
+
+// Edit / delete one order. Its file lives at orders/<YYYY-MM of createdAt>/<id>.json.
+async function findOrder(req, res) {
+  const { month, id } = req.params;
+  if (!/^\d{4}-\d{2}$/.test(month) || !/^[0-9]{8}-[0-9a-f]{6}$/.test(id)) { res.status(400).json({ error: "Złe zamówienie" }); return null; }
+  const key = `orders/${month}/${id}.json`;
+  const order = await storage.readJSON(key);
+  if (!order) { res.status(404).json({ error: "Nie ma takiego zamówienia (może ktoś je usunął)." }); return null; }
+  return { key, order };
+}
+app.put("/api/admin/orders/:month/:id", express.json({ limit: "100kb" }), async (req, res) => {
+  const found = await findOrder(req, res); if (!found) return;
+  let fields;
+  try { fields = orderFields(req.body, found.order.items); }
+  catch (e) { return res.status(400).json({ error: e.message }); }
+  const order = { ...found.order, ...fields, editedAt: new Date().toISOString() };
+  await storage.writeJSON(found.key, order);
+  orderCache.set(found.key, order);
+  res.json(order);
+});
+app.delete("/api/admin/orders/:month/:id", async (req, res) => {
+  const found = await findOrder(req, res); if (!found) return;
+  // Keep a copy, just in case.
+  await storage.writeJSON(`deleted-orders/${req.params.month}/${req.params.id}.json`, { ...found.order, deletedAt: new Date().toISOString() });
+  await storage.remove(found.key);
+  orderCache.delete(found.key);
+  res.json({ ok: true });
 });
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024, files: 1 } });
