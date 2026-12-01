@@ -301,6 +301,9 @@ p { margin: 0 0 1em; }
 .ask { text-align: center; max-width: 640px; }
 .visit { text-align: center; max-width: 700px; }
 .visit .contact-cta { justify-content: center; }
+.visit-person { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 22px; text-align: left; }
+.visit-person strong { display: block; }
+.visit-person a { font-weight: 600; font-size: 18px; }
 .btn svg { flex: none; }
 
 /* Cities */
