@@ -22,7 +22,7 @@ services:
       - { key: ADMIN_PASSWORD, type: SECRET, scope: RUN_TIME }
       - { key: GMAIL_USER, scope: RUN_TIME }
       - { key: GMAIL_APP_PASSWORD, type: SECRET, scope: RUN_TIME }
-      - { key: ORDER_EMAIL_TO, value: dominikkrzywiecki@gmail.com, scope: RUN_TIME }
+      - { key: ORDER_EMAIL_TO, value: katarzyna.krzywiecka.hurt@gmail.com, scope: RUN_TIME }
       - { key: SPACES_REGION, value: fra1, scope: RUN_TIME }
       - { key: SPACES_BUCKET, value: hurtownia-sylwia-storage, scope: RUN_TIME }
       - { key: SPACES_CDN_URL, scope: RUN_TIME }

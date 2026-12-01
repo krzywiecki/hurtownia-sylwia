@@ -2,7 +2,7 @@
 import nodemailer from "nodemailer";
 
 const { GMAIL_USER, GMAIL_APP_PASSWORD } = process.env;
-const TO = process.env.ORDER_EMAIL_TO || "dominikkrzywiecki@gmail.com";
+const TO = process.env.ORDER_EMAIL_TO || "katarzyna.krzywiecka.hurt@gmail.com";
 
 const transport = GMAIL_USER && GMAIL_APP_PASSWORD
   ? nodemailer.createTransport({
