@@ -701,7 +701,7 @@
       "cat": "warzywa",
       "name": "Kukurydza świeża kolba",
       "emoji": "🌽",
-      "img": "",
+      "img": "/zamow/img/kukurydza.webp",
       "unit": "szt",
       "featured": true
     },
@@ -735,7 +735,7 @@
       "cat": "warzywa",
       "name": "Marchewka z nacią",
       "emoji": "🥕",
-      "img": "",
+      "img": "/zamow/img/marchewka-z-nacia.webp",
       "unit": "pęczek",
       "featured": true
     },
@@ -760,7 +760,7 @@
       "cat": "warzywa",
       "name": "Mini warzywa mix 6 x 200 g",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/mini-warzywa-mix.webp",
       "unit": "opak.",
       "featured": true
     },
@@ -777,7 +777,7 @@
       "cat": "warzywa",
       "name": "Ogórek gruntowy",
       "emoji": "🥒",
-      "img": "",
+      "img": "/zamow/img/ogorek-gruntowy.webp",
       "unit": "kg",
       "featured": true
     },
@@ -845,7 +845,7 @@
       "cat": "warzywa",
       "name": "Papryka czerwona Ramiro",
       "emoji": "🫑",
-      "img": "",
+      "img": "/zamow/img/papryka-ramiro.webp",
       "unit": "kg",
       "featured": true
     },
