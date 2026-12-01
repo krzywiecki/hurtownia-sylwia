@@ -1150,7 +1150,7 @@
       "cat": "warzywa",
       "name": "Szparagi białe",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/szparagi-biale.webp",
       "unit": "szt",
       "featured": true
     },
@@ -1167,7 +1167,7 @@
       "cat": "warzywa",
       "name": "Szparagi zielone",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/szparagi-zielone.webp",
       "unit": "szt",
       "featured": true
     },
@@ -1176,7 +1176,7 @@
       "cat": "warzywa",
       "name": "Topinambur",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/topinambur.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1193,7 +1193,7 @@
       "cat": "warzywa",
       "name": "Ziemniaki truflowe/fioletowe",
       "emoji": "🥔",
-      "img": "",
+      "img": "/zamow/img/ziemniaki-fioletowe.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1226,7 +1226,7 @@
       "cat": "warzywa",
       "name": "Ziemniak młody Koralik",
       "emoji": "🥔",
-      "img": "",
+      "img": "/zamow/img/ziemniak-koralik.webp",
       "unit": "kg",
       "featured": true
     },
