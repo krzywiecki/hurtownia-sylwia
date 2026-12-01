@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "categories": [
     {
       "id": "obrane",
@@ -484,7 +484,7 @@
       "cat": "warzywa",
       "name": "Czosnek niedźwiedzi",
       "emoji": "🧄",
-      "img": "",
+      "img": "/zamow/img/czosnek-niedzwiedzi.webp",
       "unit": "szt",
       "featured": true
     },

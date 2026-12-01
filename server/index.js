@@ -25,15 +25,17 @@ if (!catalog) {
   console.log(`Seeded ${KEY} in ${storage.kind} storage from data/products.json`);
 } else if ((seed.version || 1) > (catalog.version || 1)) {
   // A newer seed is merged into the live catalog once: products edited in /admin keep their
-  // edits (the seed only sets the "featured" star and fills in a missing photo), products only
+  // edits (the seed only fills in a missing photo), products only
   // in the seed are added, products only in the live catalog stay.
   const live = Object.fromEntries(catalog.products.map(p => [p.id, p]));
   const inSeed = new Set(seed.products.map(p => p.id));
   const products = seed.products.map(p => {
     if (!live[p.id]) return p;
-    const { featured, ...o } = live[p.id];
+    const o = { ...live[p.id] };
     if (!o.img && p.img) o.img = p.img;
-    return p.featured ? { ...o, featured: true } : o;
+    // Stars come from the seed only the first time (version 3); after that /admin owns them.
+    if ((catalog.version || 1) < 3) { delete o.featured; if (p.featured) o.featured = true; }
+    return o;
   }).concat(catalog.products.filter(p => !inSeed.has(p.id)));
   const ids = new Set(catalog.categories.map(c => c.id));
   const categories = [...catalog.categories, ...seed.categories.filter(c => !ids.has(c.id))];
