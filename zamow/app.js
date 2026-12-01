@@ -178,8 +178,9 @@
         <p class="empty">Koszyk jest pusty.</p><a href="#/katalog" class="btn btn-red">Wybierz produkty</a>`;
       return;
     }
-    if (!cart.delivery || fromIso(cart.delivery) < addDays(1)) cart.delivery = iso(addDays(1));
-    const opts = [1, 2, 3].map(addDays);
+    const opts = [];
+    for (let n = 1; opts.length < 6; n++) { const d = addDays(n); if (d.getDay() !== 0) opts.push(d); } // no Sundays
+    if (!cart.delivery || fromIso(cart.delivery) < addDays(1) || fromIso(cart.delivery).getDay() === 0) cart.delivery = iso(opts[0]);
     const chosenIsPreset = opts.some(d => iso(d) === cart.delivery);
     const hours = ["6:00", "7:00", "8:00", "9:00", "10:00", "12:00", "14:00"];
 
@@ -208,7 +209,7 @@
       <a href="#/katalog" class="btn btn-ghost add-more">+ Dodaj produkty</a>
 
       <label class="field"><span>Dzień dostawy</span></label>
-      <div class="seg">${opts.map((d, i) => `<button data-day="${iso(d)}" aria-pressed="${iso(d) === cart.delivery}">${i === 0 ? "Jutro" : dayName(d)}<small>${d.getDate()}.${String(d.getMonth() + 1).padStart(2, "0")}</small></button>`).join("")}</div>
+      <div class="seg">${opts.map((d, i) => `<button data-day="${iso(d)}" aria-pressed="${iso(d) === cart.delivery}">${iso(d) === iso(addDays(1)) ? "Jutro" : dayName(d)}<small>${d.getDate()}.${String(d.getMonth() + 1).padStart(2, "0")}</small></button>`).join("")}</div>
       <label class="field"><span>…lub inny dzień</span><input type="date" id="dday" min="${iso(addDays(1))}" value="${chosenIsPreset ? "" : cart.delivery}"></label>
       <label class="field"><span>Od której godziny ktoś będzie na miejscu?</span>
         <select id="dtime">${hours.map(h => `<option ${h === cart.time ? "selected" : ""}>${h}</option>`).join("")}</select></label>
@@ -223,13 +224,13 @@
     // Typing a date fires "change" for every digit (year 0002, 0020…) – accept only a real, future date
     // and don't re-render while typing, or the field would be cleared.
     const $dday = $view.querySelector("#dday");
-    const validDay = v => /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= iso(addDays(1)) && v <= iso(addDays(365));
+    const validDay = v => /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= iso(addDays(1)) && v <= iso(addDays(365)) && fromIso(v).getDay() !== 0;
     $dday.addEventListener("change", () => {
       if (!validDay($dday.value)) return;
       cart.delivery = $dday.value; persistCart();
       $view.querySelectorAll("[data-day]").forEach(b => b.setAttribute("aria-pressed", b.dataset.day === cart.delivery));
     });
-    $dday.addEventListener("blur", () => { if ($dday.value && !validDay($dday.value)) { toast("Wybierz dzień od jutra"); renderCart(); } });
+    $dday.addEventListener("blur", () => { if ($dday.value && !validDay($dday.value)) { toast("Wybierz dzień od jutra (bez niedziel)"); renderCart(); } });
     $view.querySelector("#dtime").addEventListener("change", e => { cart.time = e.target.value; persistCart(); });
     $view.querySelector("#dnote").addEventListener("input", e => { cart.note = e.target.value; persistCart(); });
     $view.querySelector("#dcomp").addEventListener("input", e => { profile.company = e.target.value.trim(); save(KEY.profile, profile); });
