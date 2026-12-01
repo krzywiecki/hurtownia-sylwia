@@ -492,6 +492,10 @@ home = f'''
         <p class="hand">Zapraszamy</p>
         <h2>Hurtownia przy Bydgoskiej</h2>
         <p class="muted">Legnica, ul. Bydgoska 18. Odbierz zamówienie w hurtowni albo zadzwoń i zamów z dostawą.</p>
+        <div class="visit-person">
+          <span class="avatar" aria-hidden="true">DB</span>
+          <div><strong>Dominika Bystra-Pitwor</strong><a href="tel:+48782272727">+48 782 272 727</a></div>
+        </div>
         <div class="contact-cta">
           <a href="kontakt.html" class="btn btn-red">Kontakt i dojazd</a>
           <a href="{FB_URL}" class="btn btn-ghost" target="_blank" rel="noopener">{FB_SVG} Facebook</a>

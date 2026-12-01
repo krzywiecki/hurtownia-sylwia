@@ -224,8 +224,8 @@ p { margin: 0 0 1em; }
 .contact-list a { text-decoration: none; font-weight: 600; font-size: 20px; }
 .ci-icon { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--tint-red); display: grid; place-items: center; }
 .ci-icon svg { width: 22px; height: 22px; fill: var(--red); }
-.ci-person { display: flex; align-items: center; gap: 10px; margin: 6px 0 4px; font-weight: 600; }
-.avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--tint-red); color: var(--red); display: grid; place-items: center; font-size: 14px; font-weight: 700; overflow: hidden; }
+.ci-person { display: flex; align-items: center; gap: 12px; margin: 6px 0 4px; font-weight: 600; }
+.avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--tint-red); color: var(--red); display: grid; place-items: center; font-size: 19px; font-weight: 700; overflow: hidden; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .contact-cta { display: flex; flex-wrap: wrap; gap: 14px; }
 .map { border-radius: var(--radius); overflow: hidden; min-height: 400px; box-shadow: var(--shadow); background: var(--cream-2); }
@@ -302,6 +302,7 @@ p { margin: 0 0 1em; }
 .visit { text-align: center; max-width: 700px; }
 .visit .contact-cta { justify-content: center; }
 .visit-person { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 22px; text-align: left; }
+.visit-person .avatar { width: 80px; height: 80px; font-size: 26px; }
 .visit-person strong { display: block; }
 .visit-person a { font-weight: 600; font-size: 18px; }
 .btn svg { flex: none; }
