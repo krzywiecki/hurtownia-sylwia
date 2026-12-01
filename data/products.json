@@ -894,7 +894,7 @@
       "cat": "warzywa",
       "name": "Papryka zielona ES",
       "emoji": "🫑",
-      "img": "",
+      "img": "/zamow/img/papryka-zielona.webp",
       "unit": "kg",
       "featured": true
     },
@@ -903,7 +903,7 @@
       "cat": "warzywa",
       "name": "Papryka żółta ES",
       "emoji": "🫑",
-      "img": "",
+      "img": "/zamow/img/papryka-zolta.webp",
       "unit": "kg",
       "featured": true
     },
@@ -912,7 +912,7 @@
       "cat": "warzywa",
       "name": "Pasterniak",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/pasterniak.webp",
       "unit": "kg",
       "featured": true
     },
@@ -921,7 +921,7 @@
       "cat": "warzywa",
       "name": "Patison",
       "emoji": "🎃",
-      "img": "",
+      "img": "/zamow/img/patison.webp",
       "unit": "kg",
       "featured": true
     },
@@ -930,7 +930,7 @@
       "cat": "warzywa",
       "name": "Pietruszka korzeń",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/pietruszka-korzen.webp",
       "unit": "kg",
       "featured": true
     },
