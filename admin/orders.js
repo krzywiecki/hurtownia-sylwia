@@ -16,7 +16,7 @@
   let month = thisMonth;
   let orders = [];
   let catalog = null;     // products, for adding items while editing
-  const UNIT_SHORT = { kg: "kg", karton: "kart.", szt: "szt.", "pęczek": "pęcz.", doniczka: "don." };
+  const UNIT_SHORT = { kg: "kg", karton: "kart.", szt: "szt.", "opak.": "opak.", "pęczek": "pęcz.", doniczka: "don.", l: "l" };
   const monthOf = o => o.createdAt.slice(0, 7);
   const toast = msg => { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 4000); };
   const renderAll = () => {

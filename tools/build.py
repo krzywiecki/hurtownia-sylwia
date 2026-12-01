@@ -159,6 +159,7 @@ def page(file, title, desc, body, og_image="img/hero-warzywa.webp"):
       <p class="footer-h">Strony</p>
         {foot_nav}
         <a href="zamow/">Aplikacja do zamówień</a>
+        <a href="/opinia" target="_blank" rel="noopener">Opinie</a>
     </nav>
     <div>
       <p class="footer-h">Obserwuj nas</p>

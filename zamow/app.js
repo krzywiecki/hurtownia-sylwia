@@ -277,7 +277,7 @@
     const steps = p.unit === "kg" ? [1, 5, 10, 25] : [1, 2, 5, 10];
 
     $sheet.innerHTML = `<div class="sheet-inner">
-      <div class="sheet-head">${pic(p, "sm")}<div><h3>${esc(p.name)}</h3><div class="muted">w ${p.unit === "kg" ? "kilogramach" : "sztukach / opakowaniach"}</div></div>
+      <div class="sheet-head">${pic(p, "sm")}<div><h3>${esc(p.name)}</h3><div class="muted">w ${p.unit === "kg" ? "kilogramach" : p.unit === "l" ? "litrach" : "sztukach / opakowaniach"}</div></div>
         <button class="sheet-close" data-s="close" aria-label="Zamknij">×</button></div>
       <label class="display"><input class="num" id="snum" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0" aria-label="Ilość"><span class="unit" id="sunit"></span></label>
       ${last ? `<div class="chips"><button class="chip chip-last" data-s="set" data-v="${last.qty}">Jak ostatnio: ${qtyText(last.qty, p.unit)}</button></div>` : ""}

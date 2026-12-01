@@ -18,10 +18,26 @@ const ADMIN_USERS = (process.env.ADMIN_USERS || "Dominik,Kasia,Sylwia,Dominika,K
 // ---------- catalog (products.json, kept in memory) ----------
 const KEY = "products.json";
 let catalog = await storage.readJSON(KEY);
+const seed = JSON.parse(await fs.readFile(path.join(ROOT, "data/products.json"), "utf8"));
 if (!catalog) {
-  catalog = JSON.parse(await fs.readFile(path.join(ROOT, "data/products.json"), "utf8"));
+  catalog = seed;
   await storage.writeJSON(KEY, catalog);
   console.log(`Seeded ${KEY} in ${storage.kind} storage from data/products.json`);
+} else if ((seed.version || 1) > (catalog.version || 1)) {
+  // A newer seed (e.g. a new price list) replaces the live catalog once. Photos and the
+  // hidden flag set in /admin are kept for products whose id is still there.
+  const live = Object.fromEntries(catalog.products.map(p => [p.id, p]));
+  const next = { ...seed, products: seed.products.map(p => {
+    const o = live[p.id];
+    if (!o) return p;
+    const out = { ...p, img: o.img || p.img };
+    if (o.hidden) out.hidden = true;
+    return out;
+  }) };
+  await storage.writeJSON(`backups/products-${new Date().toISOString().replace(/[:.]/g, "-")}.json`, catalog);
+  await storage.writeJSON(KEY, next);
+  catalog = next;
+  console.log(`Replaced ${KEY} with data/products.json version ${seed.version}`);
 }
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

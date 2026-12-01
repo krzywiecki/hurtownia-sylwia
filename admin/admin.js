@@ -8,7 +8,7 @@
   const $file = document.getElementById("file");
   const $toast = document.getElementById("toast");
   const $status = document.getElementById("status");
-  const UNIT_LABEL = { kg: "kilogramy (kg)", karton: "kartony", szt: "sztuki", "pęczek": "pęczki", doniczka: "doniczki" };
+  const UNIT_LABEL = { kg: "kilogramy (kg)", karton: "kartony", szt: "sztuki", "opak.": "opakowania", "pęczek": "pęczki", doniczka: "doniczki", l: "litry (l)" };
 
   let units = [];
   let cats = [];          // working copy of departments
