@@ -54,6 +54,7 @@
   const dateShort = d => d.toLocaleDateString("pl-PL", { day: "numeric", month: "long" });
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const fromIso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const workday = d => d.getDay() % 6 !== 0; // Mon–Fri, deliveries only on business days
   const addDays = n => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d; };
 
   // ---------- "smart" memory: built from saved orders ----------
@@ -179,8 +180,8 @@
       return;
     }
     const opts = [];
-    for (let n = 1; opts.length < 6; n++) { const d = addDays(n); if (d.getDay() !== 0) opts.push(d); } // no Sundays
-    if (!cart.delivery || fromIso(cart.delivery) < addDays(1) || fromIso(cart.delivery).getDay() === 0) cart.delivery = iso(opts[0]);
+    for (let n = 1; opts.length < 5; n++) { const d = addDays(n); if (workday(d)) opts.push(d); }
+    if (!cart.delivery || fromIso(cart.delivery) < addDays(1) || !workday(fromIso(cart.delivery))) cart.delivery = iso(opts[0]);
     const chosenIsPreset = opts.some(d => iso(d) === cart.delivery);
     const hours = ["6:00", "7:00", "8:00", "9:00", "10:00", "12:00", "14:00"];
 
@@ -224,13 +225,13 @@
     // Typing a date fires "change" for every digit (year 0002, 0020…) – accept only a real, future date
     // and don't re-render while typing, or the field would be cleared.
     const $dday = $view.querySelector("#dday");
-    const validDay = v => /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= iso(addDays(1)) && v <= iso(addDays(365)) && fromIso(v).getDay() !== 0;
+    const validDay = v => /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= iso(addDays(1)) && v <= iso(addDays(365)) && workday(fromIso(v));
     $dday.addEventListener("change", () => {
       if (!validDay($dday.value)) return;
       cart.delivery = $dday.value; persistCart();
       $view.querySelectorAll("[data-day]").forEach(b => b.setAttribute("aria-pressed", b.dataset.day === cart.delivery));
     });
-    $dday.addEventListener("blur", () => { if ($dday.value && !validDay($dday.value)) { toast("Wybierz dzień od jutra (bez niedziel)"); renderCart(); } });
+    $dday.addEventListener("blur", () => { if ($dday.value && !validDay($dday.value)) { toast("Dostawy od poniedziałku do piątku, od jutra"); renderCart(); } });
     $view.querySelector("#dtime").addEventListener("change", e => { cart.time = e.target.value; persistCart(); });
     $view.querySelector("#dnote").addEventListener("input", e => { cart.note = e.target.value; persistCart(); });
     $view.querySelector("#dcomp").addEventListener("input", e => { profile.company = e.target.value.trim(); save(KEY.profile, profile); });
