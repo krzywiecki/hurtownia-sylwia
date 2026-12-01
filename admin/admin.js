@@ -106,11 +106,13 @@
         <label>Nazwa produktu<input type="text" data-f="name" value="${esc(p.name)}" maxlength="80" placeholder="np. Pomidor malinowy"></label>
         <label>Sprzedajemy na<select data-f="unit">${units.map(u => `<option value="${u}" ${u === p.unit ? "selected" : ""}>${UNIT_LABEL[u] || u}</option>`).join("")}</select></label>
         <label>Dział<select data-f="cat">${cats.map(c => `<option value="${c.id}" ${c.id === p.cat ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>
+        ${p.featured ? `<span class="starbadge">⭐ Widoczny w asortymencie na stronie</span>` : ""}
         <label class="check"><input type="checkbox" data-f="peeled" ${p.peeled ? "checked" : ""}> Produkt obrany (pokaż znaczek „obrane”)</label>
       </div>
       <div class="tools">
         <button type="button" data-act="up" ${first ? "disabled" : ""}>↑ Wyżej</button>
         <button type="button" data-act="down" ${last ? "disabled" : ""}>↓ Niżej</button>
+        <button type="button" data-act="star" aria-pressed="${!!p.featured}">${p.featured ? "⭐ Na stronie" : "☆ Pokaż na stronie"}</button>
         <button type="button" data-act="hide">${p.hidden ? "👁 Pokaż klientom" : "🙈 Ukryj"}</button>
         ${p.img ? `<button type="button" data-act="nophoto">Usuń zdjęcie</button>` : ""}
         <button type="button" class="del" data-act="del">Usuń produkt</button>
@@ -283,6 +285,11 @@
       if (p.hidden) delete p.hidden; else p.hidden = true;
       render(); changed(0);
       toast(p.hidden ? `„${p.name}” jest ukryty. Możesz go pokazać w każdej chwili.` : `„${p.name}” znowu widać na stronie i w aplikacji.`);
+    }
+    if (act === "star") {
+      if (p.featured) delete p.featured; else p.featured = true;
+      render(); changed(0);
+      toast(p.featured ? `„${p.name}” będzie widoczny na stronie (asortyment).` : `„${p.name}” zniknie ze strony, ale zostaje w aplikacji do zamówień.`);
     }
     if (act === "up") move(p, -1);
     if (act === "down") move(p, 1);

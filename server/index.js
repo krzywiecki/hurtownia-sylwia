@@ -24,20 +24,24 @@ if (!catalog) {
   await storage.writeJSON(KEY, catalog);
   console.log(`Seeded ${KEY} in ${storage.kind} storage from data/products.json`);
 } else if ((seed.version || 1) > (catalog.version || 1)) {
-  // A newer seed (e.g. a new price list) replaces the live catalog once. Photos and the
-  // hidden flag set in /admin are kept for products whose id is still there.
+  // A newer seed is merged into the live catalog once: products edited in /admin keep their
+  // edits (the seed only sets the "featured" star), products only in the seed are added,
+  // products only in the live catalog stay.
   const live = Object.fromEntries(catalog.products.map(p => [p.id, p]));
-  const next = { ...seed, products: seed.products.map(p => {
-    const o = live[p.id];
-    if (!o) return p;
-    const out = { ...p, img: o.img || p.img };
-    if (o.hidden) out.hidden = true;
-    return out;
-  }) };
+  const inSeed = new Set(seed.products.map(p => p.id));
+  const products = seed.products.map(p => {
+    if (!live[p.id]) return p;
+    const { featured, ...o } = live[p.id];
+    return p.featured ? { ...o, featured: true } : o;
+  }).concat(catalog.products.filter(p => !inSeed.has(p.id)));
+  const ids = new Set(catalog.categories.map(c => c.id));
+  const categories = [...catalog.categories, ...seed.categories.filter(c => !ids.has(c.id))];
+  const units = [...new Set([...catalog.units, ...seed.units])];
+  const next = { ...catalog, version: seed.version, categories, units, products };
   await storage.writeJSON(`backups/products-${new Date().toISOString().replace(/[:.]/g, "-")}.json`, catalog);
   await storage.writeJSON(KEY, next);
   catalog = next;
-  console.log(`Replaced ${KEY} with data/products.json version ${seed.version}`);
+  console.log(`Merged data/products.json version ${seed.version} into ${KEY}`);
 }
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -75,14 +79,16 @@ function cleanProducts(list, categories) {
     const out = { id, cat: p.cat, name, emoji: String(p.emoji ?? "").trim().slice(0, 8) || "🥬", img, unit: p.unit };
     if (p.peeled) out.peeled = true;
     if (p.hidden) out.hidden = true;
+    if (p.featured) out.featured = true;
     return out;
   });
 }
 
 // Product list on asortyment.html – rendered from the live catalog (same markup as tools/build.py).
+// Only starred ("featured") products are shown there; the ordering app shows everything.
 function productListHtml() {
   return catalog.categories.map(c => {
-    const items = catalog.products.filter(p => p.cat === c.id && !p.hidden);
+    const items = catalog.products.filter(p => p.cat === c.id && p.featured && !p.hidden);
     if (!items.length) return "";
     const tiles = items.map(p => `
           <figure class="pl-item">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : `<span class="pl-emoji" aria-hidden="true">${esc(p.emoji)}</span>`}${p.peeled ? '<span class="pl-badge">obrane</span>' : ""}<figcaption>${esc(p.name)}</figcaption></figure>`).join("");

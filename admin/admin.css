@@ -103,6 +103,8 @@ input[type=text]:focus, select:focus { outline: none; border-color: var(--green)
 .tools { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
 .tools button { padding: 8px 14px; border: 2px solid var(--line); background: var(--field); border-radius: 10px; cursor: pointer; color: var(--text); font-size: 16px; }
 .tools button:disabled { opacity: .35; cursor: default; }
+.tools button[aria-pressed="true"] { border-color: #e0a800; background: var(--note); font-weight: 600; }
+.starbadge { justify-self: start; padding: 4px 10px; border-radius: 999px; background: var(--note); font-size: 14px; font-weight: 600; }
 .tools .del { margin-left: auto; color: var(--red); border-color: var(--red-line); }
 .tools .del:hover { background: var(--tint-red); }
 
