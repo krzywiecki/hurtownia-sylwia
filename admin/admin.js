@@ -29,6 +29,7 @@
   const status = (text, kind = "") => { $status.textContent = text; $status.className = `status ${kind}`; };
   const api = async (url, opts = {}) => {
     const r = await fetch(url, { ...opts, headers: { "x-admin": "1", ...(opts.headers || {}) } });
+    if (r.status === 401) { location.href = "/admin/login"; throw new Error("Zaloguj się ponownie."); }
     const body = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(body.error || `Błąd ${r.status}`);
     return body;

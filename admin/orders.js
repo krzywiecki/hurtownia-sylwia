@@ -49,6 +49,7 @@
     $orders.innerHTML = `<p class="muted">Wczytywanie…</p>`;
     try {
       const r = await fetch(`/api/admin/orders?month=${month}`, { headers: { "x-admin": "1" }, cache: "no-store" });
+      if (r.status === 401) { location.href = "/admin/login"; return; }
       const body = await r.json();
       if (!r.ok) throw new Error(body.error);
       orders = body.orders;
@@ -115,6 +116,7 @@
     try {
       const r = await fetch(`/api/admin/orders/${monthOf(o)}/${o.id}`, { method: "PUT", headers: { "x-admin": "1", "Content-Type": "application/json" },
         body: JSON.stringify({ company: val("company"), phone: val("phone"), delivery: val("delivery"), time: val("time"), note: val("note"), items }) });
+      if (r.status === 401) { location.href = "/admin/login"; return; }
       const body = await r.json();
       if (!r.ok) throw new Error(body.error || `Błąd ${r.status}`);
       orders[orders.indexOf(o)] = body;
@@ -130,6 +132,7 @@
     if (!confirm(`Na pewno usunąć zamówienie od „${o.company}” (dostawa ${day(o.delivery)})?`)) return;
     try {
       const r = await fetch(`/api/admin/orders/${monthOf(o)}/${o.id}`, { method: "DELETE", headers: { "x-admin": "1" } });
+      if (r.status === 401) { location.href = "/admin/login"; return; }
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `Błąd ${r.status}`);
       orders = orders.filter(x => x !== o);
       renderAll();

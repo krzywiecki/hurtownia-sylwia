@@ -139,16 +139,55 @@ app.post("/api/orders", express.json({ limit: "100kb" }), async (req, res) => {
   res.json({ ok: true, id: order.id });
 });
 
-// ---- admin (HTTP Basic auth) ----
+// ---- admin (login form + signed session cookie) ----
+// Cookie = "<user>.<expires>.<hmac>". The key is derived from ADMIN_PASSWORD, so changing the password logs everyone out.
+const SESSION_DAYS = 180;
+const sessionKey = () => crypto.createHash("sha256").update(`admin-session|${ADMIN_PASSWORD}`).digest();
+const sign = data => crypto.createHmac("sha256", sessionKey()).update(data).digest("base64url");
+const same = (a, b) => { const x = Buffer.from(a || ""), y = Buffer.from(b || ""); return x.length === y.length && crypto.timingSafeEqual(x, y); };
+const cookie = (req, name) => (req.get("cookie") || "").split(/;\s*/).find(c => c.startsWith(`${name}=`))?.slice(name.length + 1);
+function sessionUser(req) {
+  const [user, exp, sig] = decodeURIComponent(cookie(req, "adm") || "").split(".");
+  if (!user || !(+exp > Date.now()) || !ADMIN_USERS.includes(user) || !same(sig, sign(`${user}.${exp}`))) return null;
+  return user;
+}
 function adminAuth(req, res, next) {
   if (!ADMIN_PASSWORD) return res.status(503).send("Panel wyłączony: ustaw ADMIN_PASSWORD.");
-  const [user, pass] = Buffer.from((req.get("authorization") || "").replace(/^Basic /, ""), "base64").toString().split(/:(.*)/s);
-  const same = (a, b) => { const x = Buffer.from(a || ""), y = Buffer.from(b); return x.length === y.length && crypto.timingSafeEqual(x, y); };
-  if (ADMIN_USERS.includes((user || "").trim().toLowerCase()) & same(pass, ADMIN_PASSWORD)) return next();
-  res.set("WWW-Authenticate", 'Basic realm="Hurtownia Sylwia admin", charset="UTF-8"').status(401).send("Wymagane logowanie.");
+  if (sessionUser(req)) return next();
+  if (req.originalUrl.startsWith("/api/")) return res.status(401).json({ error: "Zaloguj się ponownie." });
+  res.redirect(303, "/admin/login");
 }
 // Admin API calls must carry this header: browsers can't add it cross-site without CORS, which blocks CSRF.
 const sameOrigin = (req, res, next) => req.get("x-admin") === "1" ? next() : res.status(403).json({ error: "forbidden" });
+
+const loginFails = new Map(); // ip -> timestamps of failed logins
+app.get("/admin/login", (req, res) => {
+  if (ADMIN_PASSWORD && sessionUser(req)) return res.redirect(303, "/admin/");
+  res.set("Cache-Control", "no-store").sendFile(path.join(ROOT, "admin/login.html"));
+});
+app.post("/admin/login", express.urlencoded({ extended: false, limit: "4kb" }), (req, res) => {
+  if (!ADMIN_PASSWORD) return res.status(503).send("Panel wyłączony: ustaw ADMIN_PASSWORD.");
+  const now = Date.now(), fails = (loginFails.get(req.ip) || []).filter(t => now - t < 15 * 60_000);
+  if (fails.length >= 10) return res.redirect(303, "/admin/login?e=limit");
+  const user = String(req.body?.user ?? "").trim().toLowerCase();
+  if (!(ADMIN_USERS.includes(user) & same(String(req.body?.pass ?? ""), ADMIN_PASSWORD))) {
+    fails.push(now); loginFails.set(req.ip, fails);
+    return res.redirect(303, "/admin/login?e=1");
+  }
+  loginFails.delete(req.ip);
+  const exp = now + SESSION_DAYS * 86400_000;
+  res.cookie("adm", `${user}.${exp}.${sign(`${user}.${exp}`)}`, {
+    httpOnly: true, sameSite: "lax", secure: req.secure, path: "/", maxAge: SESSION_DAYS * 86400_000, encode: String,
+  });
+  res.redirect(303, "/admin/");
+});
+app.post("/admin/logout", (req, res) => {
+  res.clearCookie("adm", { path: "/" }).redirect(303, "/admin/login");
+});
+// Public bits of the panel: login page styles and the home-screen app (manifest is fetched without cookies).
+app.get(["/admin/admin.css", "/admin/manifest.webmanifest"], (req, res) =>
+  res.set("Cache-Control", "no-cache").sendFile(path.join(ROOT, "admin", path.basename(req.path))));
+app.use("/admin/icons", express.static(path.join(ROOT, "admin/icons"), { maxAge: "1d" }));
 
 app.use("/admin", adminAuth, express.static(path.join(ROOT, "admin"), { cacheControl: false, setHeaders: r => r.set("Cache-Control", "no-store") }));
 app.use("/api/admin", adminAuth, sameOrigin);

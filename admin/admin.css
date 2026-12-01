@@ -125,3 +125,15 @@ input[type=text]:focus, select:focus { outline: none; border-color: var(--green)
   .cats button { flex: none; }
   .tools .del { margin-left: 0; }
 }
+
+/* ---- login ---- */
+.logout { display: contents; }
+.logout button { margin-left: auto; padding: 0; border: 0; background: none; color: var(--muted); font-size: 16px; text-decoration: underline; cursor: pointer; }
+.login { max-width: 360px; margin: 12vh auto 40px; padding: 0 16px; display: grid; gap: 14px; text-align: center; }
+.login img { margin: 0 auto; }
+.login h1 { margin: 0 0 6px; font-size: 22px; }
+.login label { display: grid; gap: 6px; text-align: left; font-weight: 600; font-size: 16px; }
+.login input { height: 52px; padding: 0 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--field); color: var(--text); font-size: 18px; }
+.login input:focus { outline: none; border-color: var(--green); }
+.login button { height: 54px; margin-top: 6px; border: 0; border-radius: 12px; background: var(--red); color: #fff; font-weight: 700; font-size: 18px; cursor: pointer; }
+.login-err { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--tint-red); color: var(--red); font-weight: 600; }

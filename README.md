@@ -21,7 +21,7 @@ Config in `.do/app.yaml` (a Web Service, Node). Set the secret env vars in the d
 
 | Variable | What |
 |---|---|
-| `ADMIN_PASSWORD` | password for `/admin/` (user `admin`) |
+| `ADMIN_PASSWORD` | shared password for `/admin/` login form (users from `ADMIN_USERS`); changing it logs everyone out |
 | `GMAIL_USER` / `GMAIL_APP_PASSWORD` | the orders Gmail account + its App Password |
 | `SPACES_BUCKET`, `SPACES_REGION`, `SPACES_KEY`, `SPACES_SECRET` | Spaces bucket + access key |
 | `SPACES_CDN_URL` | optional, e.g. `https://<bucket>.fra1.cdn.digitaloceanspaces.com` |
