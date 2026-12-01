@@ -580,7 +580,7 @@
       "cat": "warzywa",
       "name": "Kalafior biały bez liścia",
       "emoji": "🥦",
-      "img": "",
+      "img": "/zamow/img/kalafior.webp",
       "unit": "kg",
       "featured": true
     },
@@ -597,7 +597,7 @@
       "cat": "warzywa",
       "name": "Kalafior zielony Romanescu",
       "emoji": "🥦",
-      "img": "",
+      "img": "/zamow/img/kalafior-romanescu.webp",
       "unit": "szt",
       "featured": true
     },
@@ -614,7 +614,7 @@
       "cat": "warzywa",
       "name": "Kalarepka z liściem",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/kalarepka.webp",
       "unit": "szt",
       "featured": true
     },
