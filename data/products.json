@@ -1065,7 +1065,7 @@
       "cat": "warzywa",
       "name": "Rzepa biała",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/rzepa-biala.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1106,7 +1106,7 @@
       "cat": "warzywa",
       "name": "Rzodkiewka w pęczku",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/rzodkiewka.webp",
       "unit": "pęczek",
       "featured": true
     },
@@ -1115,7 +1115,7 @@
       "cat": "warzywa",
       "name": "Seler korzeń",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/seler-korzen.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1124,7 +1124,7 @@
       "cat": "warzywa",
       "name": "Seler naciowy import",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/seler-naciowy.webp",
       "unit": "szt",
       "featured": true
     },
@@ -1141,7 +1141,7 @@
       "cat": "warzywa",
       "name": "Skorzonera",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/skorzonera.webp",
       "unit": "kg",
       "featured": true
     },
