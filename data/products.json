@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "categories": [
     {
       "id": "obrane",
@@ -77,7 +77,7 @@
       "cat": "obrane",
       "name": "Ananas obierany krojony",
       "emoji": "🍍",
-      "img": "",
+      "img": "/zamow/img/ananas-obierany.webp",
       "unit": "kg",
       "peeled": true,
       "featured": true
@@ -125,7 +125,7 @@
       "cat": "obrane",
       "name": "Czosnek obierany",
       "emoji": "🧄",
-      "img": "",
+      "img": "/zamow/img/czosnek-obierany.webp",
       "unit": "kg",
       "peeled": true,
       "featured": true
@@ -135,7 +135,7 @@
       "cat": "obrane",
       "name": "Grapefruit czerwony obierany",
       "emoji": "🍊",
-      "img": "",
+      "img": "/zamow/img/grapefruit-obierany.webp",
       "unit": "kg",
       "peeled": true,
       "featured": true
@@ -173,7 +173,7 @@
       "cat": "obrane",
       "name": "Melon Galia obrany",
       "emoji": "🍈",
-      "img": "",
+      "img": "/zamow/img/melon-obrany.webp",
       "unit": "kg",
       "peeled": true,
       "featured": true
@@ -211,7 +211,7 @@
       "cat": "obrane",
       "name": "Pomarańcza obierana filet",
       "emoji": "🍊",
-      "img": "",
+      "img": "/zamow/img/pomarancza-obierana.webp",
       "unit": "kg",
       "peeled": true,
       "featured": true
