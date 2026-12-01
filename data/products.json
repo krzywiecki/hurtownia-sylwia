@@ -389,7 +389,7 @@
       "cat": "warzywa",
       "name": "Cebula czerwona",
       "emoji": "🧅",
-      "img": "",
+      "img": "/zamow/img/cebula-czerwona.webp",
       "unit": "kg",
       "featured": true
     },
@@ -407,7 +407,7 @@
       "cat": "warzywa",
       "name": "Cebula szalotka",
       "emoji": "🧅",
-      "img": "",
+      "img": "/zamow/img/cebula-szalotka.webp",
       "unit": "kg",
       "featured": true
     },
@@ -432,7 +432,7 @@
       "cat": "warzywa",
       "name": "Chrzan świeży",
       "emoji": "🫚",
-      "img": "",
+      "img": "/zamow/img/chrzan.webp",
       "unit": "kg",
       "featured": true
     },
