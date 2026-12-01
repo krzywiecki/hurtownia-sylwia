@@ -279,7 +279,7 @@
       "cat": "warzywa",
       "name": "Bakłażan",
       "emoji": "🍆",
-      "img": "",
+      "img": "/zamow/img/baklazan.webp",
       "unit": "kg",
       "featured": true
     },
@@ -288,7 +288,7 @@
       "cat": "warzywa",
       "name": "Botwinka z buraczkiem",
       "emoji": "🟣",
-      "img": "",
+      "img": "/zamow/img/botwinka.webp",
       "unit": "szt",
       "featured": true
     },
@@ -297,7 +297,7 @@
       "cat": "warzywa",
       "name": "Bób",
       "emoji": "🫛",
-      "img": "",
+      "img": "/zamow/img/bob.webp",
       "unit": "kg",
       "featured": true
     },
@@ -331,7 +331,7 @@
       "cat": "warzywa",
       "name": "Burak Chioggia",
       "emoji": "🟣",
-      "img": "",
+      "img": "/zamow/img/burak-chioggia.webp",
       "unit": "kg",
       "featured": true
     },
@@ -340,7 +340,7 @@
       "cat": "warzywa",
       "name": "Burak czerwony",
       "emoji": "🟣",
-      "img": "",
+      "img": "/zamow/img/burak-czerwony.webp",
       "unit": "kg",
       "featured": true
     },
