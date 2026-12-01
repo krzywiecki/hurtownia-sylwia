@@ -218,16 +218,20 @@ app.put("/api/admin/products", express.json({ limit: "1mb" }), async (req, res) 
 });
 
 // Orders of one month (YYYY-MM), newest first. Order files never change, so they're cached.
+// Folders are named by UTC month, the list by Polish month – so an order placed just after midnight
+// on the 1st sits in the previous month's folder. Read both and filter.
 const orderCache = new Map();
+const plMonth = iso => new Date(iso).toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" }).slice(0, 7);
+const prevMonth = m => { const [y, mo] = m.split("-").map(Number); return mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, "0")}`; };
 app.get("/api/admin/orders", async (req, res) => {
-  const month = /^\d{4}-\d{2}$/.test(req.query.month ?? "") ? req.query.month : new Date().toISOString().slice(0, 7);
+  const month = /^\d{4}-\d{2}$/.test(req.query.month ?? "") ? req.query.month : plMonth(new Date().toISOString());
   try {
-    const keys = (await storage.list(`orders/${month}/`)).filter(k => k.endsWith(".json"));
+    const keys = (await Promise.all([month, prevMonth(month)].map(m => storage.list(`orders/${m}/`)))).flat().filter(k => k.endsWith(".json"));
     const orders = await Promise.all(keys.map(async k => {
       if (!orderCache.has(k)) orderCache.set(k, await storage.readJSON(k));
       return orderCache.get(k);
     }));
-    res.json({ month, orders: orders.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt)) });
+    res.json({ month, orders: orders.filter(o => o && plMonth(o.createdAt) === month).sort((a, b) => b.createdAt.localeCompare(a.createdAt)) });
   } catch (e) {
     console.error("orders list failed", e);
     res.status(500).json({ error: "Nie udało się wczytać zamówień." });
