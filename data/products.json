@@ -947,7 +947,7 @@
       "cat": "warzywa",
       "name": "Pomidor koktajlowy czerwony luz NL",
       "emoji": "🍅",
-      "img": "",
+      "img": "/zamow/img/pomidor-koktajlowy.webp",
       "unit": "kg",
       "featured": true
     },
@@ -996,7 +996,7 @@
       "cat": "warzywa",
       "name": "Pomidor malinowy extra",
       "emoji": "🍅",
-      "img": "",
+      "img": "/zamow/img/pomidor-malinowy.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1022,7 +1022,7 @@
       "cat": "warzywa",
       "name": "Pomidor zielony Kumato",
       "emoji": "🍅",
-      "img": "",
+      "img": "/zamow/img/pomidor-kumato.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1039,7 +1039,7 @@
       "cat": "warzywa",
       "name": "Por",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/por.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1056,7 +1056,7 @@
       "cat": "warzywa",
       "name": "Rabarbar świeży – Polska",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/rabarbar.webp",
       "unit": "kg",
       "featured": true
     },
