@@ -501,7 +501,7 @@
       "cat": "warzywa",
       "name": "Dynia piżmowa",
       "emoji": "🎃",
-      "img": "",
+      "img": "/zamow/img/dynia-pizmowa.webp",
       "unit": "kg",
       "featured": true
     },
@@ -510,7 +510,7 @@
       "cat": "warzywa",
       "name": "Dynia świeża Hokkaido",
       "emoji": "🎃",
-      "img": "",
+      "img": "/zamow/img/dynia-hokkaido.webp",
       "unit": "kg",
       "featured": true
     },
@@ -519,7 +519,7 @@
       "cat": "warzywa",
       "name": "Fasolka szparagowa zielona",
       "emoji": "🫘",
-      "img": "",
+      "img": "/zamow/img/fasolka-szparagowa.webp",
       "unit": "kg",
       "featured": true
     },
@@ -536,7 +536,7 @@
       "cat": "warzywa",
       "name": "Groszek cukrowy",
       "emoji": "🫛",
-      "img": "",
+      "img": "/zamow/img/groszek-cukrowy.webp",
       "unit": "kg",
       "featured": true
     },
@@ -553,7 +553,7 @@
       "cat": "warzywa",
       "name": "Imbir świeży",
       "emoji": "🫚",
-      "img": "",
+      "img": "/zamow/img/imbir.webp",
       "unit": "kg",
       "featured": true
     },
