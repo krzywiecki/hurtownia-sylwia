@@ -70,8 +70,7 @@
   }
 
   async function load() {
-    const r = await fetch("/api/products", { cache: "no-store" });
-    const data = await r.json();
+    const data = await api("/api/admin/products", { cache: "no-store" });
     units = data.units;
     cats = data.categories;
     products = withKeys(data.products);
@@ -84,7 +83,7 @@
   // ---- rendering ----
   function render() {
     $cats.innerHTML = cats.map(c =>
-      `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === cat}">${esc(c.name)} <span>${inCat(c.id).length}</span></button>`).join("")
+      `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === cat}">${esc(c.name)} <span>${inCat(c.id).filter(p => !p.hidden).length}</span></button>`).join("")
       + `<button type="button" class="newcat" data-act="newcat">+ Nowy dział</button>`;
     const empty = !inCat(cat).length;
     $catTools.innerHTML = `<button type="button" data-act="renamecat">✏️ Zmień nazwę działu</button>
@@ -96,7 +95,8 @@
   }
 
   function card(p, first, last) {
-    return `<article class="card" data-k="${p._k}">
+    return `<article class="card${p.hidden ? " is-hidden" : ""}" data-k="${p._k}">
+      ${p.hidden ? `<div class="hiddenbar">🙈 Ukryty – klienci go nie widzą na stronie ani w aplikacji</div>` : ""}
       <button type="button" class="grip" data-grip aria-label="Przeciągnij, aby przesunąć" title="Przeciągnij, aby przesunąć">⠿</button>
       <button type="button" class="pic" data-act="photo">
         ${p.img ? `<img src="${esc(p.img)}" alt="" draggable="false">` : `<span class="nopic">Brak zdjęcia</span>`}
@@ -110,6 +110,7 @@
       <div class="tools">
         <button type="button" data-act="up" ${first ? "disabled" : ""}>↑ Wyżej</button>
         <button type="button" data-act="down" ${last ? "disabled" : ""}>↓ Niżej</button>
+        <button type="button" data-act="hide">${p.hidden ? "👁 Pokaż klientom" : "🙈 Ukryj"}</button>
         ${p.img ? `<button type="button" data-act="nophoto">Usuń zdjęcie</button>` : ""}
         <button type="button" class="del" data-act="del">Usuń produkt</button>
       </div></article>`;
@@ -277,6 +278,11 @@
       return;
     }
     const p = byKey(b.closest(".card").dataset.k);
+    if (act === "hide") {
+      if (p.hidden) delete p.hidden; else p.hidden = true;
+      render(); changed(0);
+      toast(p.hidden ? `„${p.name}” jest ukryty. Możesz go pokazać w każdej chwili.` : `„${p.name}” znowu widać na stronie i w aplikacji.`);
+    }
     if (act === "up") move(p, -1);
     if (act === "down") move(p, 1);
     if (act === "del" && confirm(`Na pewno usunąć „${p.name || "nowy produkt"}”?`)) { products.splice(products.indexOf(p), 1); render(); changed(0); }

@@ -74,6 +74,9 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 16px 48px; }
 .cats button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--on-text); }
 .cats button[aria-pressed="true"] span { color: var(--on-text); opacity: .7; }
 
+.card.is-hidden { border: 2px dashed var(--muted); background: var(--bg); }
+.card.is-hidden .pic, .card.is-hidden .fields { opacity: .55; }
+.hiddenbar { grid-column: 1 / -1; margin: -4px 52px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--note); font-weight: 600; font-size: 16px; }
 .card { position: relative; display: grid; grid-template-columns: 160px 1fr; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
 .grip { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 2px solid var(--line); border-radius: 10px; background: var(--field); color: var(--muted); font-size: 24px; line-height: 1; cursor: grab; touch-action: none; }
 .grip:hover { color: var(--text); border-color: var(--muted); }

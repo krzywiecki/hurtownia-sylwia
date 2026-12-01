@@ -398,7 +398,7 @@ def product_list():
     data = json.loads((OUT / "data" / "products.json").read_text(encoding="utf-8"))
     out = []
     for c in data["categories"]:
-        items = [p for p in data["products"] if p["cat"] == c["id"]]
+        items = [p for p in data["products"] if p["cat"] == c["id"] and not p.get("hidden")]
         if not items:
             continue
         tiles = "".join(f'''

@@ -58,6 +58,7 @@ function cleanProducts(list, categories) {
     ids.add(id);
     const out = { id, cat: p.cat, name, emoji: String(p.emoji ?? "").trim().slice(0, 8) || "🥬", img, unit: p.unit };
     if (p.peeled) out.peeled = true;
+    if (p.hidden) out.hidden = true;
     return out;
   });
 }
@@ -65,7 +66,7 @@ function cleanProducts(list, categories) {
 // Product list on asortyment.html – rendered from the live catalog (same markup as tools/build.py).
 function productListHtml() {
   return catalog.categories.map(c => {
-    const items = catalog.products.filter(p => p.cat === c.id);
+    const items = catalog.products.filter(p => p.cat === c.id && !p.hidden);
     if (!items.length) return "";
     const tiles = items.map(p => `
           <figure class="pl-item">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : `<span class="pl-emoji" aria-hidden="true">${esc(p.emoji)}</span>`}${p.peeled ? '<span class="pl-badge">obrane</span>' : ""}<figcaption>${esc(p.name)}</figcaption></figure>`).join("");
@@ -82,9 +83,11 @@ app.disable("x-powered-by");
 app.set("trust proxy", 1);
 
 // ---- public API ----
+// Public catalog: hidden products are left out (website, ordering app).
+const publicCatalog = () => ({ ...catalog, products: catalog.products.filter(p => !p.hidden) });
 app.get("/api/products", (req, res) => {
   res.set("Cache-Control", "no-cache");
-  res.json(catalog);
+  res.json(publicCatalog());
 });
 
 const recent = new Map(); // ip -> timestamps, simple anti-spam
@@ -98,7 +101,7 @@ function rateLimited(ip) {
 // removed from the catalog since can stay in an old order.
 function orderFields(b, known = []) {
   b = b || {};
-  const byId = Object.fromEntries([...known, ...catalog.products].map(p => [p.id, p]));
+  const byId = Object.fromEntries([...known, ...catalog.products.filter(p => !p.hidden)].map(p => [p.id, p]));
   const company = String(b.company ?? "").trim().slice(0, 120);
   if (!company) throw new Error("Podaj nazwę lokalu / firmy.");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(b.delivery ?? "")) throw new Error("Wybierz dzień dostawy.");
@@ -149,6 +152,11 @@ const sameOrigin = (req, res, next) => req.get("x-admin") === "1" ? next() : res
 
 app.use("/admin", adminAuth, express.static(path.join(ROOT, "admin"), { cacheControl: false, setHeaders: r => r.set("Cache-Control", "no-store") }));
 app.use("/api/admin", adminAuth, sameOrigin);
+
+app.get("/api/admin/products", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.json(catalog);
+});
 
 app.put("/api/admin/products", express.json({ limit: "1mb" }), async (req, res) => {
   let products, categories;
