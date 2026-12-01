@@ -91,6 +91,12 @@ function local() {
 }
 
 const configured = SPACES_KEY && SPACES_SECRET && SPACES_BUCKET && SPACES_REGION;
+// In production, local disk is wiped on every deploy – refuse to start rather than lose data silently.
+if (!configured && process.env.NODE_ENV === "production") {
+  const missing = Object.entries({ SPACES_KEY, SPACES_SECRET, SPACES_BUCKET, SPACES_REGION }).filter(([, v]) => !v).map(([k]) => k);
+  console.error(`Refusing to start: Spaces storage not configured (missing ${missing.join(", ")}). Set these env vars in DigitalOcean.`);
+  process.exit(1);
+}
 export const storage = configured ? spaces() : local();
 
 // Key of an image we own (uploaded through admin), or null for repo images like /img/x.webp.

@@ -6,7 +6,7 @@
     "node": "22.x"
   },
   "scripts": {
-    "start": "node server/index.js",
+    "start": "NODE_ENV=production node server/index.js",
     "dev": "node --env-file-if-exists=.env --watch server/index.js"
   },
   "dependencies": {
