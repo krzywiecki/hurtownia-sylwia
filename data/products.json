@@ -1,5 +1,5 @@
 {
-  "version": 25,
+  "version": 26,
   "categories": [
     {
       "id": "obrane",
@@ -1902,7 +1902,7 @@
       "cat": "owoce",
       "name": "Winogrono czarne",
       "emoji": "🍇",
-      "img": "",
+      "img": "/zamow/img/winogrono-czarne.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1935,7 +1935,7 @@
       "cat": "owoce",
       "name": "Wiśnie",
       "emoji": "🍒",
-      "img": "",
+      "img": "/zamow/img/wisnie.webp",
       "unit": "kg",
       "featured": true
     },
