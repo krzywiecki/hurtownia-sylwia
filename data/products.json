@@ -1,5 +1,5 @@
 {
-  "version": 23,
+  "version": 24,
   "categories": [
     {
       "id": "obrane",
@@ -1868,7 +1868,7 @@
       "cat": "owoce",
       "name": "Truskawka extra import",
       "emoji": "🍓",
-      "img": "",
+      "img": "/zamow/img/truskawka.webp",
       "unit": "kg",
       "featured": true
     },
