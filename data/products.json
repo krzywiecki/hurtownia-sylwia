@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "categories": [
     {
       "id": "obrane",
@@ -1406,7 +1406,7 @@
       "cat": "owoce",
       "name": "Czereśnie świeże",
       "emoji": "🍒",
-      "img": "",
+      "img": "/zamow/img/czeresnie.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1423,7 +1423,7 @@
       "cat": "owoce",
       "name": "Figa świeża samolotowa",
       "emoji": "🟤",
-      "img": "",
+      "img": "/zamow/img/figa.webp",
       "unit": "szt",
       "featured": true
     },
@@ -1432,7 +1432,7 @@
       "cat": "owoce",
       "name": "Granadilla",
       "emoji": "🍏",
-      "img": "",
+      "img": "/zamow/img/granadilla.webp",
       "unit": "szt",
       "featured": true
     },
@@ -1441,7 +1441,7 @@
       "cat": "owoce",
       "name": "Granat świeży",
       "emoji": "🍏",
-      "img": "",
+      "img": "/zamow/img/granat.webp",
       "unit": "szt",
       "featured": true
     },
@@ -1450,7 +1450,7 @@
       "cat": "owoce",
       "name": "Grapefruit czerwony extra",
       "emoji": "🍊",
-      "img": "",
+      "img": "/zamow/img/grapefruit.webp",
       "unit": "kg",
       "featured": true
     },
