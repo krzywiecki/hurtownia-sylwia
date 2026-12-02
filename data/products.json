@@ -304,7 +304,7 @@
     {
       "id": "brokul",
       "cat": "warzywa",
-      "name": "Brokuły 500 g",
+      "name": "Brokuły",
       "emoji": "🥦",
       "img": "/zamow/img/brokul.webp",
       "unit": "szt",
@@ -3573,5 +3573,12 @@
       "img": "",
       "unit": "szt"
     }
-  ]
+  ],
+  "overrides": {
+    "6": {
+      "brokul": {
+        "name": "Brokuły"
+      }
+    }
+  }
 }

@@ -33,6 +33,9 @@ if (!catalog) {
     if (!live[p.id]) return p;
     const o = { ...live[p.id] };
     if (!o.img && p.img) o.img = p.img;
+    // One-time fixes (e.g. a rename) listed in the seed under the version that introduced them.
+    for (const [v, fix] of Object.entries(seed.overrides || {}))
+      if (+v > (catalog.version || 1) && fix[p.id]) Object.assign(o, fix[p.id]);
     // Stars come from the seed only the first time (version 3); after that /admin owns them.
     if ((catalog.version || 1) < 3) { delete o.featured; if (p.featured) o.featured = true; }
     return o;
