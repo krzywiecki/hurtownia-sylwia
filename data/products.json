@@ -1483,7 +1483,7 @@
       "cat": "owoce",
       "name": "Gruszka Konferencja – NL",
       "emoji": "🍐",
-      "img": "",
+      "img": "/zamow/img/gruszka.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1524,7 +1524,7 @@
       "cat": "owoce",
       "name": "Jabłko krajowe extra",
       "emoji": "🍎",
-      "img": "/zamow/img/jablka.webp",
+      "img": "/zamow/img/jablko.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1549,7 +1549,7 @@
       "cat": "owoce",
       "name": "Jeżyna 125 g",
       "emoji": "🫐",
-      "img": "",
+      "img": "/zamow/img/jezyna.webp",
       "unit": "szt",
       "featured": true
     },
@@ -1566,7 +1566,7 @@
       "cat": "owoce",
       "name": "Kaki",
       "emoji": "🍏",
-      "img": "",
+      "img": "/zamow/img/kaki.webp",
       "unit": "szt",
       "featured": true
     },
@@ -1575,7 +1575,7 @@
       "cat": "owoce",
       "name": "Karambola świeża",
       "emoji": "🍏",
-      "img": "",
+      "img": "/zamow/img/karambola.webp",
       "unit": "szt",
       "featured": true
     },
@@ -3606,6 +3606,11 @@
       },
       "cytryna": {
         "img": "/zamow/img/cytryna.webp"
+      }
+    },
+    "9": {
+      "jablka": {
+        "img": "/zamow/img/jablko.webp"
       }
     }
   }
