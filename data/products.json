@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "categories": [
     {
       "id": "obrane",
@@ -1645,7 +1645,7 @@
       "cat": "owoce",
       "name": "Litchi",
       "emoji": "🍏",
-      "img": "",
+      "img": "/zamow/img/litchi.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1654,7 +1654,7 @@
       "cat": "owoce",
       "name": "Malina świeża 125 g import",
       "emoji": "🫐",
-      "img": "",
+      "img": "/zamow/img/malina.webp",
       "unit": "szt",
       "featured": true
     },
@@ -1671,7 +1671,7 @@
       "cat": "owoce",
       "name": "Mandarynka",
       "emoji": "🍊",
-      "img": "/img/mandarynki.webp",
+      "img": "/zamow/img/mandarynka.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1680,7 +1680,7 @@
       "cat": "owoce",
       "name": "Mango świeże",
       "emoji": "🥭",
-      "img": "",
+      "img": "/zamow/img/mango.webp",
       "unit": "szt",
       "featured": true
     },
@@ -1697,7 +1697,7 @@
       "cat": "owoce",
       "name": "Marakuja świeża",
       "emoji": "🍏",
-      "img": "",
+      "img": "/zamow/img/marakuja.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3637,6 +3637,11 @@
       },
       "pomidor-malinowy-extra": {
         "img": ""
+      }
+    },
+    "12": {
+      "mandarynki": {
+        "img": "/zamow/img/mandarynka.webp"
       }
     }
   }
