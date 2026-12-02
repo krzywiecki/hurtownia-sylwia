@@ -1,5 +1,5 @@
 {
-  "version": 21,
+  "version": 22,
   "categories": [
     {
       "id": "obrane",
@@ -1801,7 +1801,7 @@
       "cat": "owoce",
       "name": "Pomarańcza extra",
       "emoji": "🍊",
-      "img": "/zamow/img/pomarancze.webp",
+      "img": "/zamow/img/pomarancza.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3680,6 +3680,11 @@
     "21": {
       "miechunka": {
         "img": "/zamow/img/physalis.webp"
+      }
+    },
+    "22": {
+      "pomarancze": {
+        "img": "/zamow/img/pomarancza.webp"
       }
     }
   }
