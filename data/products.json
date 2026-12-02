@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "categories": [
     {
       "id": "obrane",
@@ -710,7 +710,7 @@
       "cat": "warzywa",
       "name": "Marchewka luz – krajowa",
       "emoji": "🥕",
-      "img": "/zamow/img/marchew.webp",
+      "img": "/zamow/img/marchew-luz.webp",
       "unit": "kg",
       "featured": true
     },
@@ -735,7 +735,7 @@
       "cat": "warzywa",
       "name": "Marchewka z nacią",
       "emoji": "🥕",
-      "img": "/zamow/img/marchewka-z-nacia.webp",
+      "img": "",
       "unit": "pęczek",
       "featured": true
     },
@@ -777,7 +777,7 @@
       "cat": "warzywa",
       "name": "Ogórek gruntowy",
       "emoji": "🥒",
-      "img": "/zamow/img/ogorek-gruntowy.webp",
+      "img": "",
       "unit": "kg",
       "featured": true
     },
@@ -802,7 +802,7 @@
       "cat": "warzywa",
       "name": "Ogórek świeży krajowy",
       "emoji": "🥒",
-      "img": "/zamow/img/ogorek.webp",
+      "img": "/zamow/img/ogorek-swiezy.webp",
       "unit": "kg",
       "featured": true
     },
@@ -828,7 +828,7 @@
       "cat": "warzywa",
       "name": "Papryka czerwona extra ES",
       "emoji": "🫑",
-      "img": "/zamow/img/papryka-czerwona.webp",
+      "img": "/zamow/img/papryka-czerwona-es.webp",
       "unit": "kg",
       "featured": true
     },
@@ -845,7 +845,7 @@
       "cat": "warzywa",
       "name": "Papryka czerwona Ramiro",
       "emoji": "🫑",
-      "img": "/zamow/img/papryka-ramiro.webp",
+      "img": "",
       "unit": "kg",
       "featured": true
     },
@@ -996,7 +996,7 @@
       "cat": "warzywa",
       "name": "Pomidor malinowy extra",
       "emoji": "🍅",
-      "img": "/zamow/img/pomidor-malinowy.webp",
+      "img": "",
       "unit": "kg",
       "featured": true
     },
@@ -1013,7 +1013,7 @@
       "cat": "warzywa",
       "name": "Pomidor polski",
       "emoji": "🍅",
-      "img": "/zamow/img/pomidor.webp",
+      "img": "/zamow/img/pomidor-polski.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3611,6 +3611,32 @@
     "9": {
       "jablka": {
         "img": "/zamow/img/jablko.webp"
+      }
+    },
+    "11": {
+      "marchew": {
+        "img": "/zamow/img/marchew-luz.webp"
+      },
+      "ogorek": {
+        "img": "/zamow/img/ogorek-swiezy.webp"
+      },
+      "papryka-cz": {
+        "img": "/zamow/img/papryka-czerwona-es.webp"
+      },
+      "pomidor": {
+        "img": "/zamow/img/pomidor-polski.webp"
+      },
+      "marchewka-z-nacia": {
+        "img": ""
+      },
+      "ogorek-gruntowy": {
+        "img": ""
+      },
+      "papryka-czerwona-ramiro": {
+        "img": ""
+      },
+      "pomidor-malinowy-extra": {
+        "img": ""
       }
     }
   }
