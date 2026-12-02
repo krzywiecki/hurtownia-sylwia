@@ -1,5 +1,5 @@
 {
-  "version": 27,
+  "version": 28,
   "categories": [
     {
       "id": "obrane",
@@ -996,7 +996,7 @@
       "cat": "warzywa",
       "name": "Pomidor malinowy extra",
       "emoji": "🍅",
-      "img": "",
+      "img": "/zamow/img/pomidor-malinowy-extra.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3695,6 +3695,11 @@
     "25": {
       "winogrona": {
         "img": "/zamow/img/winogrono-biale.webp"
+      }
+    },
+    "28": {
+      "pomidor-malinowy-extra": {
+        "img": "/zamow/img/pomidor-malinowy-extra.webp"
       }
     }
   }
