@@ -1,5 +1,5 @@
 {
-  "version": 20,
+  "version": 21,
   "categories": [
     {
       "id": "obrane",
@@ -1783,7 +1783,7 @@
       "cat": "owoce",
       "name": "Physalis – wiśnia chińska 250 g",
       "emoji": "🟠",
-      "img": "/img/miechunka.webp",
+      "img": "/zamow/img/physalis.webp",
       "unit": "szt",
       "featured": true
     },
@@ -1792,7 +1792,7 @@
       "cat": "owoce",
       "name": "Pitahaja świeża",
       "emoji": "🍏",
-      "img": "",
+      "img": "/zamow/img/pitahaja.webp",
       "unit": "szt",
       "featured": true
     },
@@ -3675,6 +3675,11 @@
     "20": {
       "pomidor": {
         "img": "/zamow/img/pomidor-polski-2.webp"
+      }
+    },
+    "21": {
+      "miechunka": {
+        "img": "/zamow/img/physalis.webp"
       }
     }
   }
