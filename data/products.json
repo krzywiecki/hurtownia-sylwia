@@ -1,5 +1,5 @@
 {
-  "version": 28,
+  "version": 29,
   "categories": [
     {
       "id": "obrane",
@@ -1826,7 +1826,7 @@
       "cat": "owoce",
       "name": "Porzeczka czerwona 125 g",
       "emoji": "🫐",
-      "img": "",
+      "img": "/zamow/img/porzeczka-czerwona.webp",
       "unit": "szt",
       "featured": true
     },
