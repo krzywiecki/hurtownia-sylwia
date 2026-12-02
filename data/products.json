@@ -1,5 +1,5 @@
 {
-  "version": 22,
+  "version": 23,
   "categories": [
     {
       "id": "obrane",
@@ -1859,7 +1859,7 @@
       "cat": "owoce",
       "name": "Śliwka krajowa",
       "emoji": "🫐",
-      "img": "/zamow/img/sliwki.webp",
+      "img": "/zamow/img/sliwka.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3685,6 +3685,11 @@
     "22": {
       "pomarancze": {
         "img": "/zamow/img/pomarancza.webp"
+      }
+    },
+    "23": {
+      "sliwki": {
+        "img": "/zamow/img/sliwka.webp"
       }
     }
   }
