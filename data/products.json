@@ -231,7 +231,7 @@
       "cat": "obrane",
       "name": "Rzepa biała obierana",
       "emoji": "🛒",
-      "img": "",
+      "img": "/zamow/img/rzepa-obrana.webp",
       "unit": "kg",
       "peeled": true,
       "featured": true
