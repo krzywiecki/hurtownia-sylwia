@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "categories": [
     {
       "id": "obrane",
@@ -845,7 +845,7 @@
       "cat": "warzywa",
       "name": "Papryka czerwona Ramiro",
       "emoji": "🫑",
-      "img": "",
+      "img": "/zamow/img/papryka-ramiro-czerwona.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3650,6 +3650,11 @@
       },
       "marchewka-z-nacia": {
         "img": "/zamow/img/marchewka-z-nacia.webp"
+      }
+    },
+    "16": {
+      "papryka-czerwona-ramiro": {
+        "img": "/zamow/img/papryka-ramiro-czerwona.webp"
       }
     }
   }
