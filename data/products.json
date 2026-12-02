@@ -1,5 +1,5 @@
 {
-  "version": 24,
+  "version": 25,
   "categories": [
     {
       "id": "obrane",
@@ -1885,7 +1885,7 @@
       "cat": "owoce",
       "name": "Winogrono białe",
       "emoji": "🍇",
-      "img": "/zamow/img/winogrona.webp",
+      "img": "/zamow/img/winogrono-biale.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3690,6 +3690,11 @@
     "23": {
       "sliwki": {
         "img": "/zamow/img/sliwka.webp"
+      }
+    },
+    "25": {
+      "winogrona": {
+        "img": "/zamow/img/winogrono-biale.webp"
       }
     }
   }
