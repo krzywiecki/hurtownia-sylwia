@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 20,
   "categories": [
     {
       "id": "obrane",
@@ -1013,7 +1013,7 @@
       "cat": "warzywa",
       "name": "Pomidor polski",
       "emoji": "🍅",
-      "img": "/zamow/img/pomidor-polski.webp",
+      "img": "/zamow/img/pomidor-polski-2.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3670,6 +3670,11 @@
     "19": {
       "marchew": {
         "img": "/zamow/img/marchewka-luz.webp"
+      }
+    },
+    "20": {
+      "pomidor": {
+        "img": "/zamow/img/pomidor-polski-2.webp"
       }
     }
   }
