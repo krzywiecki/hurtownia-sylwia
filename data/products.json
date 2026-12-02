@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "categories": [
     {
       "id": "obrane",
@@ -1706,7 +1706,7 @@
       "cat": "owoce",
       "name": "Melon Cantaloupe",
       "emoji": "🍈",
-      "img": "",
+      "img": "/zamow/img/melon-cantaloupe.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1715,7 +1715,7 @@
       "cat": "owoce",
       "name": "Melon Galia",
       "emoji": "🍈",
-      "img": "",
+      "img": "/zamow/img/melon-galia.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1740,7 +1740,7 @@
       "cat": "owoce",
       "name": "Morela extra kal. 8+",
       "emoji": "🍑",
-      "img": "",
+      "img": "/zamow/img/morela.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1749,7 +1749,7 @@
       "cat": "owoce",
       "name": "Nektarynka",
       "emoji": "🍑",
-      "img": "",
+      "img": "/zamow/img/nektarynka.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1774,7 +1774,7 @@
       "cat": "owoce",
       "name": "Papaja Gold",
       "emoji": "🍏",
-      "img": "",
+      "img": "/zamow/img/papaja.webp",
       "unit": "kg",
       "featured": true
     },
