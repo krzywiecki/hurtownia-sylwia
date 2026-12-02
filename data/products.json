@@ -1243,7 +1243,7 @@
       "cat": "warzywa",
       "name": "Ziemniak polski",
       "emoji": "🥔",
-      "img": "/zamow/img/ziemniaki.webp",
+      "img": "/zamow/img/ziemniak-polski.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1261,7 +1261,7 @@
       "cat": "owoce",
       "name": "Agrest świeży",
       "emoji": "🍏",
-      "img": "",
+      "img": "/zamow/img/agrest.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1270,7 +1270,7 @@
       "cat": "owoce",
       "name": "Ananas",
       "emoji": "🍍",
-      "img": "",
+      "img": "/zamow/img/ananas.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1287,7 +1287,7 @@
       "cat": "owoce",
       "name": "Arbuz czerwony",
       "emoji": "🍉",
-      "img": "",
+      "img": "/zamow/img/arbuz.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1312,7 +1312,7 @@
       "cat": "owoce",
       "name": "Avocado",
       "emoji": "🥑",
-      "img": "",
+      "img": "/zamow/img/avocado.webp",
       "unit": "szt",
       "featured": true
     },
@@ -3595,6 +3595,9 @@
       },
       "kapusta": {
         "img": "/zamow/img/kapusta-biala-2.webp"
+      },
+      "ziemniak": {
+        "img": "/zamow/img/ziemniak-polski.webp"
       }
     }
   }
