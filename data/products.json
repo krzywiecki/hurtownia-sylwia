@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "categories": [
     {
       "id": "obrane",
@@ -710,7 +710,7 @@
       "cat": "warzywa",
       "name": "Marchewka luz – krajowa",
       "emoji": "🥕",
-      "img": "/zamow/img/marchew-luz.webp",
+      "img": "/zamow/img/marchew.webp",
       "unit": "kg",
       "featured": true
     },
@@ -735,7 +735,7 @@
       "cat": "warzywa",
       "name": "Marchewka z nacią",
       "emoji": "🥕",
-      "img": "",
+      "img": "/zamow/img/marchewka-z-nacia.webp",
       "unit": "pęczek",
       "featured": true
     },
@@ -3642,6 +3642,14 @@
     "12": {
       "mandarynki": {
         "img": "/zamow/img/mandarynka.webp"
+      }
+    },
+    "14": {
+      "marchew": {
+        "img": "/zamow/img/marchew.webp"
+      },
+      "marchewka-z-nacia": {
+        "img": "/zamow/img/marchewka-z-nacia.webp"
       }
     }
   }
