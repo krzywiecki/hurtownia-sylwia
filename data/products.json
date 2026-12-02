@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "categories": [
     {
       "id": "obrane",
@@ -811,7 +811,7 @@
       "cat": "warzywa",
       "name": "Papryczka chilli mini ostra",
       "emoji": "🌶️",
-      "img": "",
+      "img": "/zamow/img/papryczka-chilli.webp",
       "unit": "opak.",
       "featured": true
     },
