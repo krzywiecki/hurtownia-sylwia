@@ -1,5 +1,5 @@
 {
-  "version": 18,
+  "version": 19,
   "categories": [
     {
       "id": "obrane",
@@ -710,7 +710,7 @@
       "cat": "warzywa",
       "name": "Marchewka luz – krajowa",
       "emoji": "🥕",
-      "img": "/zamow/img/marchew.webp",
+      "img": "/zamow/img/marchewka-luz.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3665,6 +3665,11 @@
     "18": {
       "ogorek-gruntowy": {
         "img": "/zamow/img/ogorek-gruntowy-2.webp"
+      }
+    },
+    "19": {
+      "marchew": {
+        "img": "/zamow/img/marchewka-luz.webp"
       }
     }
   }
