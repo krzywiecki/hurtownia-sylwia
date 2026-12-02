@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "categories": [
     {
       "id": "obrane",
@@ -1600,7 +1600,7 @@
       "cat": "owoce",
       "name": "Kiwi Nowa Zelandia",
       "emoji": "🥝",
-      "img": "",
+      "img": "/zamow/img/kiwi.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1609,7 +1609,7 @@
       "cat": "owoce",
       "name": "Klementynka extra – Soraya ES",
       "emoji": "🍊",
-      "img": "",
+      "img": "/zamow/img/klementynka.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1618,7 +1618,7 @@
       "cat": "owoce",
       "name": "Kokos świeży",
       "emoji": "🥥",
-      "img": "",
+      "img": "/zamow/img/kokos.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1627,7 +1627,7 @@
       "cat": "owoce",
       "name": "Kumquat",
       "emoji": "🍏",
-      "img": "",
+      "img": "/zamow/img/kumquat.webp",
       "unit": "kg",
       "featured": true
     },
@@ -1636,7 +1636,7 @@
       "cat": "owoce",
       "name": "Limonka",
       "emoji": "🍋",
-      "img": "",
+      "img": "/zamow/img/limonka.webp",
       "unit": "kg",
       "featured": true
     },
