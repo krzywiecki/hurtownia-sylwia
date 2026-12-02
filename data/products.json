@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 18,
   "categories": [
     {
       "id": "obrane",
@@ -777,7 +777,7 @@
       "cat": "warzywa",
       "name": "Ogórek gruntowy",
       "emoji": "🥒",
-      "img": "",
+      "img": "/zamow/img/ogorek-gruntowy-2.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3660,6 +3660,11 @@
     "17": {
       "papryka-cz": {
         "img": "/zamow/img/papryka-czerwona-extra.webp"
+      }
+    },
+    "18": {
+      "ogorek-gruntowy": {
+        "img": "/zamow/img/ogorek-gruntowy-2.webp"
       }
     }
   }
