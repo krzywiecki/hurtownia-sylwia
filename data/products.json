@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "categories": [
     {
       "id": "obrane",
@@ -306,7 +306,7 @@
       "cat": "warzywa",
       "name": "Brokuły",
       "emoji": "🥦",
-      "img": "/zamow/img/brokul.webp",
+      "img": "/zamow/img/brokuly.webp",
       "unit": "szt",
       "featured": true
     },
@@ -3578,6 +3578,11 @@
     "6": {
       "brokul": {
         "name": "Brokuły"
+      }
+    },
+    "7": {
+      "brokul": {
+        "img": "/zamow/img/brokuly.webp"
       }
     }
   }
