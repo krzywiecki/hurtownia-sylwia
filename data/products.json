@@ -398,7 +398,7 @@
       "cat": "warzywa",
       "name": "Cebula luz – podsuszana",
       "emoji": "🧅",
-      "img": "/zamow/img/cebula.webp",
+      "img": "/zamow/img/cebula-luz.webp",
       "unit": "kg",
       "featured": true
     },
@@ -449,7 +449,7 @@
       "cat": "warzywa",
       "name": "Cukinia zielona",
       "emoji": "🥒",
-      "img": "/zamow/img/cukinia.webp",
+      "img": "/zamow/img/cukinia-zielona.webp",
       "unit": "kg",
       "featured": true
     },
@@ -475,7 +475,7 @@
       "cat": "warzywa",
       "name": "Czosnek import luz – ES",
       "emoji": "🧄",
-      "img": "/zamow/img/czosnek.webp",
+      "img": "/zamow/img/czosnek-import.webp",
       "unit": "kg",
       "featured": true
     },
@@ -623,7 +623,7 @@
       "cat": "warzywa",
       "name": "Kapusta biała",
       "emoji": "🥬",
-      "img": "/zamow/img/kapusta-biala.webp",
+      "img": "/zamow/img/kapusta-biala-2.webp",
       "unit": "kg",
       "featured": true
     },
@@ -632,7 +632,7 @@
       "cat": "warzywa",
       "name": "Kapusta brukselka",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/kapusta-brukselka.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3583,6 +3583,18 @@
     "7": {
       "brokul": {
         "img": "/zamow/img/brokuly.webp"
+      },
+      "cebula": {
+        "img": "/zamow/img/cebula-luz.webp"
+      },
+      "cukinia": {
+        "img": "/zamow/img/cukinia-zielona.webp"
+      },
+      "czosnek": {
+        "img": "/zamow/img/czosnek-import.webp"
+      },
+      "kapusta": {
+        "img": "/zamow/img/kapusta-biala-2.webp"
       }
     }
   }
