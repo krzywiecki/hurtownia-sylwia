@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "categories": [
     {
       "id": "obrane",
@@ -221,7 +221,7 @@
       "cat": "obrane",
       "name": "Por obrany",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/por-obrany.webp",
       "unit": "kg",
       "peeled": true,
       "featured": true
