@@ -1,5 +1,5 @@
 {
-  "version": 26,
+  "version": 27,
   "categories": [
     {
       "id": "obrane",
@@ -1944,7 +1944,7 @@
       "cat": "owoce",
       "name": "Żurawina świeża",
       "emoji": "🍏",
-      "img": "",
+      "img": "/zamow/img/zurawina.webp",
       "unit": "kg",
       "featured": true
     },
