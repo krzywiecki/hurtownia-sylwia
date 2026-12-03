@@ -1,5 +1,5 @@
 {
-  "version": 43,
+  "version": 44,
   "categories": [
     {
       "id": "obrane",
@@ -2232,7 +2232,7 @@
       "cat": "salaty",
       "name": "Rozmaryn świeży doniczka mega XL",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/rozmaryn.webp",
       "unit": "szt",
       "featured": true
     },
