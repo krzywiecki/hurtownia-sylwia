@@ -1,5 +1,5 @@
 {
-  "version": 83,
+  "version": 84,
   "categories": [
     {
       "id": "obrane",
@@ -3459,7 +3459,7 @@
       "cat": "surowki",
       "name": "Surówka wielowarzywna",
       "emoji": "🥗",
-      "img": "",
+      "img": "/zamow/img/surowka-wielowarzywna.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3476,7 +3476,7 @@
       "cat": "surowki",
       "name": "Surówka z kapusty białej",
       "emoji": "🥗",
-      "img": "",
+      "img": "/zamow/img/surowka-kapusta.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3501,7 +3501,7 @@
       "cat": "surowki",
       "name": "Surówka z marchewki",
       "emoji": "🥗",
-      "img": "",
+      "img": "/zamow/img/surowka-marchew.webp",
       "unit": "kg",
       "featured": true
     },
