@@ -1,5 +1,5 @@
 {
-  "version": 61,
+  "version": 62,
   "categories": [
     {
       "id": "obrane",
@@ -2573,7 +2573,7 @@
       "cat": "grzyby",
       "name": "Borowik",
       "emoji": "🍄",
-      "img": "",
+      "img": "/zamow/img/borowik.webp",
       "unit": "szt",
       "featured": true
     },
