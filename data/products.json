@@ -1,5 +1,5 @@
 {
-  "version": 50,
+  "version": 51,
   "categories": [
     {
       "id": "obrane",
@@ -2352,7 +2352,7 @@
       "cat": "salaty",
       "name": "Sałata Radicchio",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/radicchio.webp",
       "unit": "kg",
       "featured": true
     },
@@ -2361,7 +2361,7 @@
       "cat": "salaty",
       "name": "Sałata roszponka",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/roszponka.webp",
       "unit": "kg",
       "featured": true
     },
