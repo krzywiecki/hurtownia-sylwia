@@ -1,5 +1,5 @@
 {
-  "version": 63,
+  "version": 64,
   "categories": [
     {
       "id": "obrane",
@@ -2651,7 +2651,7 @@
       "cat": "grzyby",
       "name": "Pieczarka świeża",
       "emoji": "🍄",
-      "img": "",
+      "img": "/zamow/img/pieczarka.webp",
       "unit": "kg",
       "featured": true
     },
@@ -2660,7 +2660,7 @@
       "cat": "grzyby",
       "name": "Podgrzybek suszony",
       "emoji": "🍄",
-      "img": "",
+      "img": "/zamow/img/podgrzybek-suszony.webp",
       "unit": "kg",
       "featured": true
     },
@@ -2685,7 +2685,7 @@
       "cat": "grzyby",
       "name": "Shiitake świeże 100 g",
       "emoji": "🍄",
-      "img": "",
+      "img": "/zamow/img/shiitake.webp",
       "unit": "szt",
       "featured": true
     },
@@ -3079,7 +3079,7 @@
       "cat": "bakalie",
       "name": "Chipsy bananowe",
       "emoji": "🍌",
-      "img": "",
+      "img": "/zamow/img/chipsy-bananowe.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3088,7 +3088,7 @@
       "cat": "bakalie",
       "name": "Cieciorka",
       "emoji": "🛒",
-      "img": "",
+      "img": "/zamow/img/cieciorka.webp",
       "unit": "kg",
       "featured": true
     },
