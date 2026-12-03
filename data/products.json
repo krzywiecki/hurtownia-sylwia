@@ -1,5 +1,5 @@
 {
-  "version": 54,
+  "version": 55,
   "categories": [
     {
       "id": "obrane",
@@ -2421,7 +2421,7 @@
       "cat": "salaty",
       "name": "Soliród świeży cięty",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/solirod.webp",
       "unit": "kg",
       "featured": true
     },
