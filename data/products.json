@@ -1,5 +1,5 @@
 {
-  "version": 29,
+  "version": 30,
   "categories": [
     {
       "id": "obrane",
@@ -1978,7 +1978,7 @@
       "cat": "salaty",
       "name": "Cykoria czerwona 300 g",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/cykoria-czerwona.webp",
       "unit": "szt",
       "featured": true
     },
