@@ -1,5 +1,5 @@
 {
-  "version": 56,
+  "version": 57,
   "categories": [
     {
       "id": "obrane",
@@ -2480,7 +2480,7 @@
       "cat": "salaty",
       "name": "Szczypior",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/szczypior.webp",
       "unit": "kg",
       "featured": true
     },
