@@ -1,5 +1,5 @@
 {
-  "version": 89,
+  "version": 90,
   "categories": [
     {
       "id": "obrane",
@@ -106,7 +106,7 @@
       "cat": "obrane",
       "name": "Cebula czerwona obierana",
       "emoji": "🧅",
-      "img": "",
+      "img": "/zamow/img/cebula-czerwona-obrana.webp",
       "unit": "kg",
       "peeled": true
     },
@@ -164,7 +164,7 @@
       "cat": "obrane",
       "name": "Melon Cantaloupe obrany",
       "emoji": "🍈",
-      "img": "",
+      "img": "/zamow/img/melon-cantaloupe-obrany.webp",
       "unit": "kg",
       "peeled": true
     },
@@ -373,7 +373,7 @@
       "cat": "warzywa",
       "name": "Burak mix kolorów",
       "emoji": "🟣",
-      "img": "",
+      "img": "/zamow/img/burak-mix.webp",
       "unit": "kg"
     },
     {
@@ -381,7 +381,7 @@
       "cat": "warzywa",
       "name": "Cebula biała młoda",
       "emoji": "🧅",
-      "img": "",
+      "img": "/zamow/img/cebula-biala-mloda.webp",
       "unit": "kg"
     },
     {
