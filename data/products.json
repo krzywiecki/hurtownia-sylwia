@@ -1,5 +1,5 @@
 {
-  "version": 39,
+  "version": 40,
   "categories": [
     {
       "id": "obrane",
@@ -2148,7 +2148,7 @@
       "cat": "salaty",
       "name": "Melisa świeża doniczka",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/melisa.webp",
       "unit": "szt",
       "featured": true
     },
