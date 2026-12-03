@@ -1,5 +1,5 @@
 {
-  "version": 38,
+  "version": 39,
   "categories": [
     {
       "id": "obrane",
@@ -2131,7 +2131,7 @@
       "cat": "salaty",
       "name": "Majeranek świeży doniczka",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/majeranek.webp",
       "unit": "szt",
       "featured": true
     },
