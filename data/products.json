@@ -1,5 +1,5 @@
 {
-  "version": 35,
+  "version": 36,
   "categories": [
     {
       "id": "obrane",
@@ -2072,7 +2072,7 @@
       "cat": "salaty",
       "name": "Lawenda",
       "emoji": "💜",
-      "img": "",
+      "img": "/zamow/img/lawenda.webp",
       "unit": "szt",
       "featured": true
     },
