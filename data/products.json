@@ -1,5 +1,5 @@
 {
-  "version": 76,
+  "version": 77,
   "categories": [
     {
       "id": "obrane",
@@ -3208,7 +3208,7 @@
       "cat": "bakalie",
       "name": "Orzech nerkowca łuskany",
       "emoji": "🥜",
-      "img": "",
+      "img": "/zamow/img/orzech-nerkowca.webp",
       "unit": "kg",
       "featured": true
     },
