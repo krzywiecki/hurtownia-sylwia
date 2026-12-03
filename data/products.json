@@ -1,5 +1,5 @@
 {
-  "version": 64,
+  "version": 65,
   "categories": [
     {
       "id": "obrane",
@@ -3097,7 +3097,7 @@
       "cat": "bakalie",
       "name": "Dynia łuskana pestki",
       "emoji": "🎃",
-      "img": "",
+      "img": "/zamow/img/pestki-dyni.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3130,7 +3130,7 @@
       "cat": "bakalie",
       "name": "Fasola Jaś średnia – Jaś piękny",
       "emoji": "🫘",
-      "img": "",
+      "img": "/zamow/img/fasola-jas.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3147,7 +3147,7 @@
       "cat": "bakalie",
       "name": "Figa suszona luz",
       "emoji": "🟤",
-      "img": "",
+      "img": "/zamow/img/figa-suszona.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3164,7 +3164,7 @@
       "cat": "bakalie",
       "name": "Kokos wiórki",
       "emoji": "🥥",
-      "img": "",
+      "img": "/zamow/img/kokos-wiorki.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3173,7 +3173,7 @@
       "cat": "bakalie",
       "name": "Migdał płatki 500 g",
       "emoji": "🥜",
-      "img": "",
+      "img": "/zamow/img/migdal-platki.webp",
       "unit": "szt",
       "featured": true
     },
