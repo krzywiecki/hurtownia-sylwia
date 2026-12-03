@@ -1,5 +1,5 @@
 {
-  "version": 85,
+  "version": 86,
   "categories": [
     {
       "id": "obrane",
@@ -3305,7 +3305,7 @@
       "cat": "kiszonki",
       "name": "Barszcz biały na zakwasie szklana butelka",
       "emoji": "🍲",
-      "img": "",
+      "img": "/zamow/img/barszcz-bialy.webp",
       "unit": "szt",
       "featured": true
     },
