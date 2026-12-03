@@ -1,5 +1,5 @@
 {
-  "version": 32,
+  "version": 33,
   "categories": [
     {
       "id": "obrane",
@@ -2037,7 +2037,7 @@
       "cat": "salaty",
       "name": "Kolendra świeża doniczka",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/kolendra.webp",
       "unit": "szt",
       "featured": true
     },
