@@ -1,5 +1,5 @@
 {
-  "version": 87,
+  "version": 88,
   "categories": [
     {
       "id": "obrane",
@@ -3357,7 +3357,7 @@
       "cat": "kiszonki",
       "name": "Ogórek małosolny",
       "emoji": "🥒",
-      "img": "",
+      "img": "/zamow/img/ogorek-malosolny.webp",
       "unit": "kg",
       "featured": true
     },
