@@ -1,5 +1,5 @@
 {
-  "version": 84,
+  "version": 85,
   "categories": [
     {
       "id": "obrane",
@@ -2818,7 +2818,7 @@
       "cat": "kielki",
       "name": "Micro słonecznik",
       "emoji": "🌱",
-      "img": "",
+      "img": "/zamow/img/micro-slonecznik.webp",
       "unit": "opak.",
       "featured": true
     },
