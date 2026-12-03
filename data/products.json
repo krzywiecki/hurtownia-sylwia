@@ -1,5 +1,5 @@
 {
-  "version": 51,
+  "version": 52,
   "categories": [
     {
       "id": "obrane",
@@ -2370,7 +2370,7 @@
       "cat": "salaty",
       "name": "Sałata rucola",
       "emoji": "🌿",
-      "img": "/zamow/img/rukola.webp",
+      "img": "/zamow/img/rucola.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3725,6 +3725,11 @@
     "43": {
       "natka": {
         "img": "/zamow/img/pietruszka-natka.webp"
+      }
+    },
+    "52": {
+      "rukola": {
+        "img": "/zamow/img/rucola.webp"
       }
     }
   }
