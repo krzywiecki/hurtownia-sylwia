@@ -1,5 +1,5 @@
 {
-  "version": 40,
+  "version": 41,
   "categories": [
     {
       "id": "obrane",
@@ -2173,7 +2173,7 @@
       "cat": "salaty",
       "name": "Mięta świeża duża doniczka",
       "emoji": "🌿",
-      "img": "/img/mieta.webp",
+      "img": "/zamow/img/mieta-doniczka.webp",
       "unit": "szt",
       "featured": true
     },
@@ -3715,6 +3715,11 @@
     "35": {
       "koper": {
         "img": "/zamow/img/koper-swiezy.webp"
+      }
+    },
+    "41": {
+      "mieta": {
+        "img": "/zamow/img/mieta-doniczka.webp"
       }
     }
   }
