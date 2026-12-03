@@ -1,5 +1,5 @@
 {
-  "version": 49,
+  "version": 50,
   "categories": [
     {
       "id": "obrane",
@@ -2343,7 +2343,7 @@
       "cat": "salaty",
       "name": "Sałata Pak Choi",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/pak-choi.webp",
       "unit": "kg",
       "featured": true
     },
