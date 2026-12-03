@@ -1,5 +1,5 @@
 {
-  "version": 79,
+  "version": 80,
   "categories": [
     {
       "id": "obrane",
@@ -3314,7 +3314,7 @@
       "cat": "kiszonki",
       "name": "Barszcz czerwony",
       "emoji": "🍲",
-      "img": "",
+      "img": "/zamow/img/barszcz-czerwony.webp",
       "unit": "szt",
       "featured": true
     },
