@@ -1,5 +1,5 @@
 {
-  "version": 66,
+  "version": 67,
   "categories": [
     {
       "id": "obrane",
@@ -2718,7 +2718,7 @@
       "cat": "kielki",
       "name": "Kiełki fasoli Mung",
       "emoji": "🌱",
-      "img": "",
+      "img": "/zamow/img/kielki-mung.webp",
       "unit": "kg",
       "featured": true
     },
@@ -2743,7 +2743,7 @@
       "cat": "kielki",
       "name": "Kiełki mix",
       "emoji": "🌱",
-      "img": "",
+      "img": "/zamow/img/kielki-mix.webp",
       "unit": "szt",
       "featured": true
     },
@@ -2752,7 +2752,7 @@
       "cat": "kielki",
       "name": "Kiełki rzodkiewki",
       "emoji": "🌱",
-      "img": "",
+      "img": "/zamow/img/kielki-rzodkiewki.webp",
       "unit": "szt",
       "featured": true
     },
@@ -3012,7 +3012,7 @@
       "cat": "kwiaty",
       "name": "Kwiatki jadalne bratek",
       "emoji": "🌸",
-      "img": "",
+      "img": "/zamow/img/kwiatki-bratek.webp",
       "unit": "opak.",
       "featured": true
     },
@@ -3045,7 +3045,7 @@
       "cat": "kwiaty",
       "name": "Kwiatki jadalne mix",
       "emoji": "🌸",
-      "img": "",
+      "img": "/zamow/img/kwiatki-mix.webp",
       "unit": "opak.",
       "featured": true
     },
