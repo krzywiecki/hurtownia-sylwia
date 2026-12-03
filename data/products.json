@@ -1,5 +1,5 @@
 {
-  "version": 59,
+  "version": 60,
   "categories": [
     {
       "id": "obrane",
@@ -2556,7 +2556,7 @@
       "cat": "grzyby",
       "name": "Boczniaki",
       "emoji": "🍄",
-      "img": "",
+      "img": "/zamow/img/boczniaki.webp",
       "unit": "kg",
       "featured": true
     },
