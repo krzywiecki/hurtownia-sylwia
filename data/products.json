@@ -1,5 +1,5 @@
 {
-  "version": 70,
+  "version": 71,
   "categories": [
     {
       "id": "obrane",
@@ -3534,7 +3534,7 @@
       "cat": "soki",
       "name": "Sok ze świeżej marchewki",
       "emoji": "🧃",
-      "img": "",
+      "img": "/zamow/img/sok-marchew.webp",
       "unit": "l",
       "featured": true
     },
