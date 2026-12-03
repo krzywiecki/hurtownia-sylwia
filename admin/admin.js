@@ -96,8 +96,7 @@
   }
 
   function card(p, first, last) {
-    return `<article class="card${p.hidden ? " is-hidden" : ""}" data-k="${p._k}">
-      ${p.hidden ? `<div class="hiddenbar">🙈 Ukryty – klienci go nie widzą na stronie ani w aplikacji</div>` : ""}
+    return `<article class="card${p.hidden && !p.featured ? " is-hidden" : ""}" data-k="${p._k}">
       <button type="button" class="grip" data-grip aria-label="Przeciągnij, aby przesunąć" title="Przeciągnij, aby przesunąć">⠿</button>
       <button type="button" class="pic" data-act="photo">
         ${p.img ? `<img src="${esc(p.img)}" alt="" draggable="false">` : `<span class="nopic">Brak zdjęcia</span>`}
@@ -106,14 +105,19 @@
         <label>Nazwa produktu<input type="text" data-f="name" value="${esc(p.name)}" maxlength="80" placeholder="np. Pomidor malinowy"></label>
         <label>Sprzedajemy na<select data-f="unit">${units.map(u => `<option value="${u}" ${u === p.unit ? "selected" : ""}>${UNIT_LABEL[u] || u}</option>`).join("")}</select></label>
         <label>Dział<select data-f="cat">${cats.map(c => `<option value="${c.id}" ${c.id === p.cat ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>
-        ${p.featured ? `<span class="starbadge">⭐ Widoczny w asortymencie na stronie</span>` : ""}
         <label class="check"><input type="checkbox" data-f="peeled" ${p.peeled ? "checked" : ""}> Produkt obrany (pokaż znaczek „obrane”)</label>
+      </div>
+      <div class="vis">
+        <button type="button" role="switch" data-act="hide" aria-checked="${!p.hidden}">
+          <span class="sw" aria-hidden="true"></span>
+          <span class="vtxt"><b>Dostępny do zamówienia</b><small>${p.hidden ? "Nie ma go w aplikacji do zamówień" : "Klienci mogą go zamówić w aplikacji"}</small></span></button>
+        <button type="button" role="switch" data-act="star" aria-checked="${!!p.featured}">
+          <span class="sw" aria-hidden="true"></span>
+          <span class="vtxt"><b>Widoczny na stronie</b><small>${p.featured ? "Pokazany w asortymencie na stronie" : "Nie ma go w asortymencie na stronie"}</small></span></button>
       </div>
       <div class="tools">
         <button type="button" data-act="up" ${first ? "disabled" : ""}>↑ Wyżej</button>
         <button type="button" data-act="down" ${last ? "disabled" : ""}>↓ Niżej</button>
-        <button type="button" data-act="star" aria-pressed="${!!p.featured}">${p.featured ? "⭐ Na stronie" : "☆ Pokaż na stronie"}</button>
-        <button type="button" data-act="hide">${p.hidden ? "👁 Pokaż klientom" : "🙈 Ukryj"}</button>
         ${p.img ? `<button type="button" data-act="nophoto">Usuń zdjęcie</button>` : ""}
         <button type="button" class="del" data-act="del">Usuń produkt</button>
       </div></article>`;
@@ -284,12 +288,12 @@
     if (act === "hide") {
       if (p.hidden) delete p.hidden; else p.hidden = true;
       render(); changed(0);
-      toast(p.hidden ? `„${p.name}” jest ukryty. Możesz go pokazać w każdej chwili.` : `„${p.name}” znowu widać na stronie i w aplikacji.`);
+      toast(p.hidden ? `„${p.name}” nie jest już dostępny do zamówienia.` : `„${p.name}” znowu można zamówić w aplikacji.`);
     }
     if (act === "star") {
       if (p.featured) delete p.featured; else p.featured = true;
       render(); changed(0);
-      toast(p.featured ? `„${p.name}” będzie widoczny na stronie (asortyment).` : `„${p.name}” zniknie ze strony, ale zostaje w aplikacji do zamówień.`);
+      toast(p.featured ? `„${p.name}” będzie widoczny na stronie (asortyment).` : `„${p.name}” zniknie ze strony.`);
     }
     if (act === "up") move(p, -1);
     if (act === "down") move(p, 1);

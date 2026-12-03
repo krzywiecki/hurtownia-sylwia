@@ -91,10 +91,11 @@ function cleanProducts(list, categories) {
 }
 
 // Product list on asortyment.html – rendered from the live catalog (same markup as tools/build.py).
-// Only starred ("featured") products are shown there; the ordering app shows everything.
+// Only starred ("featured") products are shown there – independent of `hidden`, which only
+// takes a product out of the ordering app.
 function productListHtml() {
   return catalog.categories.map(c => {
-    const items = catalog.products.filter(p => p.cat === c.id && p.featured && !p.hidden);
+    const items = catalog.products.filter(p => p.cat === c.id && p.featured);
     if (!items.length) return "";
     const tiles = items.map(p => `
           <figure class="pl-item">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : `<span class="pl-emoji" aria-hidden="true">${esc(p.emoji)}</span>`}${p.peeled ? '<span class="pl-badge">obrane</span>' : ""}<figcaption>${esc(p.name)}</figcaption></figure>`).join("");
@@ -111,7 +112,7 @@ app.disable("x-powered-by");
 app.set("trust proxy", 1);
 
 // ---- public API ----
-// Public catalog: hidden products are left out (website, ordering app).
+// Public catalog for the ordering app: hidden products are left out.
 const publicCatalog = () => ({ ...catalog, products: catalog.products.filter(p => !p.hidden) });
 app.get("/api/products", (req, res) => {
   res.set("Cache-Control", "no-cache");
