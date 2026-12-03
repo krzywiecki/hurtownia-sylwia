@@ -1,5 +1,5 @@
 {
-  "version": 55,
+  "version": 56,
   "categories": [
     {
       "id": "obrane",
@@ -2438,7 +2438,7 @@
       "cat": "salaty",
       "name": "Szałwia świeża doniczka",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/szalwia.webp",
       "unit": "szt",
       "featured": true
     },
@@ -2463,7 +2463,7 @@
       "cat": "salaty",
       "name": "Szczaw świeży pęczek – Polska",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/szczaw.webp",
       "unit": "szt",
       "featured": true
     },
