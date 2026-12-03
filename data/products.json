@@ -1,5 +1,5 @@
 {
-  "version": 65,
+  "version": 66,
   "categories": [
     {
       "id": "obrane",
@@ -3182,7 +3182,7 @@
       "cat": "bakalie",
       "name": "Morela suszona",
       "emoji": "🍑",
-      "img": "",
+      "img": "/zamow/img/morela-suszona.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3199,7 +3199,7 @@
       "cat": "bakalie",
       "name": "Orzech laskowy łuskany",
       "emoji": "🥜",
-      "img": "",
+      "img": "/zamow/img/orzech-laskowy.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3270,7 +3270,7 @@
       "cat": "bakalie",
       "name": "Soczewica czerwona",
       "emoji": "🫘",
-      "img": "",
+      "img": "/zamow/img/soczewica-czerwona.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3287,7 +3287,7 @@
       "cat": "bakalie",
       "name": "Susz śliwki świąteczne",
       "emoji": "🟣",
-      "img": "",
+      "img": "/zamow/img/sliwki-suszone.webp",
       "unit": "kg",
       "featured": true
     },
