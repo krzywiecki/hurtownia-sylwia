@@ -1,5 +1,5 @@
 {
-  "version": 78,
+  "version": 79,
   "categories": [
     {
       "id": "obrane",
@@ -3243,7 +3243,7 @@
       "cat": "bakalie",
       "name": "Rodzynka sułtańska – drobna",
       "emoji": "🍇",
-      "img": "",
+      "img": "/zamow/img/rodzynki.webp",
       "unit": "kg",
       "featured": true
     },
