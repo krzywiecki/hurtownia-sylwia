@@ -1,5 +1,5 @@
 {
-  "version": 33,
+  "version": 34,
   "categories": [
     {
       "id": "obrane",
@@ -2054,7 +2054,7 @@
       "cat": "salaty",
       "name": "Koper fenkuł",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/fenkul.webp",
       "unit": "szt",
       "featured": true
     },
