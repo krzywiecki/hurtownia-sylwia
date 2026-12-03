@@ -1,5 +1,5 @@
 {
-  "version": 69,
+  "version": 70,
   "categories": [
     {
       "id": "obrane",
@@ -3561,7 +3561,7 @@
       "cat": "jajka",
       "name": "Jajka świeże klasa I „L” – z wolnego wybiegu",
       "emoji": "🥚",
-      "img": "",
+      "img": "/zamow/img/jajka.webp",
       "unit": "szt",
       "featured": true
     },
