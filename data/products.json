@@ -1,5 +1,5 @@
 {
-  "version": 57,
+  "version": 58,
   "categories": [
     {
       "id": "obrane",
@@ -2513,7 +2513,7 @@
       "cat": "salaty",
       "name": "Szpinak świeży – pęczek",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/szpinak.webp",
       "unit": "szt",
       "featured": true
     },
