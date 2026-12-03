@@ -1,5 +1,5 @@
 {
-  "version": 58,
+  "version": 59,
   "categories": [
     {
       "id": "obrane",
@@ -2522,7 +2522,7 @@
       "cat": "salaty",
       "name": "Trawa cytrynowa",
       "emoji": "🍋",
-      "img": "",
+      "img": "/zamow/img/trawa-cytrynowa.webp",
       "unit": "kg",
       "featured": true
     },
@@ -2539,7 +2539,7 @@
       "cat": "salaty",
       "name": "Tymianek świeży doniczka",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/tymianek.webp",
       "unit": "szt",
       "featured": true
     },
