@@ -1,5 +1,5 @@
 {
-  "version": 74,
+  "version": 75,
   "categories": [
     {
       "id": "obrane",
@@ -2851,7 +2851,7 @@
       "cat": "kielki",
       "name": "Micro zioło bazyli zielonej",
       "emoji": "🌱",
-      "img": "",
+      "img": "/zamow/img/micro-bazylia.webp",
       "unit": "opak.",
       "featured": true
     },
