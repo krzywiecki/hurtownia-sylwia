@@ -1,5 +1,5 @@
 {
-  "version": 53,
+  "version": 54,
   "categories": [
     {
       "id": "obrane",
@@ -2412,7 +2412,7 @@
       "cat": "salaty",
       "name": "Sałaty mix krojone",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/salaty-mix.webp",
       "unit": "kg",
       "featured": true
     },
