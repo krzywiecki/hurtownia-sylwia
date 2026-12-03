@@ -1,5 +1,5 @@
 {
-  "version": 72,
+  "version": 73,
   "categories": [
     {
       "id": "obrane",
@@ -3552,7 +3552,7 @@
       "cat": "soki",
       "name": "Sok z buraka kiszonego 0,5 l",
       "emoji": "🧃",
-      "img": "",
+      "img": "/zamow/img/sok-burak.webp",
       "unit": "szt",
       "featured": true
     },
