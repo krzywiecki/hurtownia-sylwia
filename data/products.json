@@ -1,5 +1,5 @@
 {
-  "version": 41,
+  "version": 42,
   "categories": [
     {
       "id": "obrane",
@@ -2182,7 +2182,7 @@
       "cat": "salaty",
       "name": "Oregano świeże doniczka mega",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/oregano.webp",
       "unit": "szt",
       "featured": true
     },
