@@ -1,5 +1,5 @@
 {
-  "version": 44,
+  "version": 45,
   "categories": [
     {
       "id": "obrane",
@@ -2249,7 +2249,7 @@
       "cat": "salaty",
       "name": "Rukiew wodna",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/rukiew.webp",
       "unit": "kg",
       "featured": true
     },
