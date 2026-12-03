@@ -1,5 +1,5 @@
 {
-  "version": 30,
+  "version": 31,
   "categories": [
     {
       "id": "obrane",
@@ -1961,7 +1961,7 @@
       "cat": "salaty",
       "name": "Bazylia zielona doniczka",
       "emoji": "🌿",
-      "img": "/img/bazylia.webp",
+      "img": "/zamow/img/bazylia-doniczka.webp",
       "unit": "szt",
       "featured": true
     },
@@ -3700,6 +3700,11 @@
     "28": {
       "pomidor-malinowy-extra": {
         "img": "/zamow/img/pomidor-malinowy-extra.webp"
+      }
+    },
+    "31": {
+      "bazylia": {
+        "img": "/zamow/img/bazylia-doniczka.webp"
       }
     }
   }
