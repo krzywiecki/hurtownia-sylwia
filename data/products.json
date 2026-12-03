@@ -1,5 +1,5 @@
 {
-  "version": 45,
+  "version": 46,
   "categories": [
     {
       "id": "obrane",
@@ -2266,7 +2266,7 @@
       "cat": "salaty",
       "name": "Sałata dekoracyjna",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/salata-dekoracyjna.webp",
       "unit": "kg",
       "featured": true
     },
