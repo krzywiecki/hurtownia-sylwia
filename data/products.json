@@ -1,5 +1,5 @@
 {
-  "version": 90,
+  "version": 91,
   "categories": [
     {
       "id": "obrane",
@@ -589,7 +589,7 @@
       "cat": "warzywa",
       "name": "Kalafior fioletowy",
       "emoji": "🥦",
-      "img": "",
+      "img": "/zamow/img/kalafior-fioletowy.webp",
       "unit": "szt"
     },
     {
@@ -606,7 +606,7 @@
       "cat": "warzywa",
       "name": "Kalafior żółty",
       "emoji": "🥦",
-      "img": "",
+      "img": "/zamow/img/kalafior-zolty.webp",
       "unit": "szt"
     },
     {
@@ -675,7 +675,7 @@
       "cat": "warzywa",
       "name": "Kapusta pekińska czerwona",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/kapusta-pekinska-czerwona.webp",
       "unit": "kg"
     },
     {
@@ -744,7 +744,7 @@
       "cat": "warzywa",
       "name": "Marchew mix kolorów",
       "emoji": "🥕",
-      "img": "",
+      "img": "/zamow/img/marchew-mix.webp",
       "unit": "kg"
     },
     {
@@ -752,7 +752,7 @@
       "cat": "warzywa",
       "name": "Marchew żółta",
       "emoji": "🥕",
-      "img": "",
+      "img": "/zamow/img/marchew-zolta.webp",
       "unit": "kg"
     },
     {
