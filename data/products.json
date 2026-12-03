@@ -1,5 +1,5 @@
 {
-  "version": 62,
+  "version": 63,
   "categories": [
     {
       "id": "obrane",
@@ -2582,7 +2582,7 @@
       "cat": "grzyby",
       "name": "Borowik suszony",
       "emoji": "🍄",
-      "img": "",
+      "img": "/zamow/img/borowik-suszony.webp",
       "unit": "kg",
       "featured": true
     },
@@ -2599,7 +2599,7 @@
       "cat": "grzyby",
       "name": "Grzyby Enoki 100 g",
       "emoji": "🍄",
-      "img": "",
+      "img": "/zamow/img/enoki.webp",
       "unit": "szt",
       "featured": true
     },
@@ -2608,7 +2608,7 @@
       "cat": "grzyby",
       "name": "Grzyby Shimeji białe",
       "emoji": "🍄",
-      "img": "",
+      "img": "/zamow/img/shimeji.webp",
       "unit": "opak.",
       "featured": true
     },
@@ -2625,7 +2625,7 @@
       "cat": "grzyby",
       "name": "Grzyb Eryngi",
       "emoji": "🍄",
-      "img": "",
+      "img": "/zamow/img/eryngi.webp",
       "unit": "opak.",
       "featured": true
     },
@@ -2634,7 +2634,7 @@
       "cat": "grzyby",
       "name": "Kurki mrożone",
       "emoji": "🍄",
-      "img": "",
+      "img": "/zamow/img/kurki.webp",
       "unit": "kg",
       "featured": true
     },
