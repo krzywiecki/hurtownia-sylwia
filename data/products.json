@@ -1,5 +1,5 @@
 {
-  "version": 68,
+  "version": 69,
   "categories": [
     {
       "id": "obrane",
@@ -3374,7 +3374,7 @@
       "cat": "kiszonki",
       "name": "Żur w szklanej butelce 500 ml",
       "emoji": "🍲",
-      "img": "",
+      "img": "/zamow/img/zur.webp",
       "unit": "szt",
       "featured": true
     },
