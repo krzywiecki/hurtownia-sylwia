@@ -1,5 +1,5 @@
 {
-  "version": 47,
+  "version": 48,
   "categories": [
     {
       "id": "obrane",
@@ -2308,7 +2308,7 @@
       "cat": "salaty",
       "name": "Sałata liść dębu zielony",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/salata-lisc-debu.webp",
       "unit": "kg",
       "featured": true
     },
