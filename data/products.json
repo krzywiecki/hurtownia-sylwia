@@ -1,5 +1,5 @@
 {
-  "version": 86,
+  "version": 87,
   "categories": [
     {
       "id": "obrane",
@@ -3252,7 +3252,7 @@
       "cat": "bakalie",
       "name": "Sezam łuskany",
       "emoji": "🛒",
-      "img": "",
+      "img": "/zamow/img/sezam.webp",
       "unit": "kg",
       "featured": true
     },
