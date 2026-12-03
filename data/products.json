@@ -1,5 +1,5 @@
 {
-  "version": 46,
+  "version": 47,
   "categories": [
     {
       "id": "obrane",
@@ -2291,7 +2291,7 @@
       "cat": "salaty",
       "name": "Sałata endywia – freza zielona",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/salata-endywia.webp",
       "unit": "szt",
       "featured": true
     },
