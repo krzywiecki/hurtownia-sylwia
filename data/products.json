@@ -1,5 +1,5 @@
 {
-  "version": 73,
+  "version": 74,
   "categories": [
     {
       "id": "obrane",
@@ -2809,7 +2809,7 @@
       "cat": "kielki",
       "name": "Micro rzodkiewka",
       "emoji": "🌱",
-      "img": "",
+      "img": "/zamow/img/micro-rzodkiewka.webp",
       "unit": "opak.",
       "featured": true
     },
