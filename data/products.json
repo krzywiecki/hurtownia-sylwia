@@ -1,5 +1,5 @@
 {
-  "version": 42,
+  "version": 43,
   "categories": [
     {
       "id": "obrane",
@@ -2191,7 +2191,7 @@
       "cat": "salaty",
       "name": "Pietruszka natka",
       "emoji": "🌿",
-      "img": "/zamow/img/natka.webp",
+      "img": "/zamow/img/pietruszka-natka.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3720,6 +3720,11 @@
     "41": {
       "mieta": {
         "img": "/zamow/img/mieta-doniczka.webp"
+      }
+    },
+    "43": {
+      "natka": {
+        "img": "/zamow/img/pietruszka-natka.webp"
       }
     }
   }
