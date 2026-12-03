@@ -1,5 +1,5 @@
 {
-  "version": 71,
+  "version": 72,
   "categories": [
     {
       "id": "obrane",
@@ -3543,7 +3543,7 @@
       "cat": "soki",
       "name": "Sok ze świeżych pomarańczy",
       "emoji": "🧃",
-      "img": "",
+      "img": "/zamow/img/sok-pomarancza.webp",
       "unit": "l",
       "featured": true
     },
