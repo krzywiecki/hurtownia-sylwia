@@ -1,5 +1,5 @@
 {
-  "version": 67,
+  "version": 68,
   "categories": [
     {
       "id": "obrane",
@@ -3323,7 +3323,7 @@
       "cat": "kiszonki",
       "name": "Kapusta kiszona extra „Lipce”",
       "emoji": "🥬",
-      "img": "/zamow/img/kapusta-kiszona.webp",
+      "img": "/zamow/img/kapusta-kiszona-lipce.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3730,6 +3730,11 @@
     "52": {
       "rukola": {
         "img": "/zamow/img/rucola.webp"
+      }
+    },
+    "68": {
+      "kapusta-kisz": {
+        "img": "/zamow/img/kapusta-kiszona-lipce.webp"
       }
     }
   }
