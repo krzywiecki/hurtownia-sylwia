@@ -1,5 +1,5 @@
 {
-  "version": 82,
+  "version": 83,
   "categories": [
     {
       "id": "obrane",
@@ -3296,7 +3296,7 @@
       "cat": "bakalie",
       "name": "Żurawina suszona",
       "emoji": "🟤",
-      "img": "",
+      "img": "/zamow/img/zurawina-suszona.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3383,7 +3383,7 @@
       "cat": "surowki",
       "name": "Buraki gotowane (całe i wiórki) 500 g",
       "emoji": "🟣",
-      "img": "",
+      "img": "/zamow/img/buraki-gotowane.webp",
       "unit": "szt",
       "featured": true
     },
@@ -3392,7 +3392,7 @@
       "cat": "surowki",
       "name": "Chrzan ostry słoik 200 g",
       "emoji": "🫚",
-      "img": "",
+      "img": "/zamow/img/chrzan-sloik.webp",
       "unit": "szt",
       "featured": true
     },
@@ -3425,7 +3425,7 @@
       "cat": "surowki",
       "name": "Papryka nadziewana kapustą 0,5 kg",
       "emoji": "🫑",
-      "img": "",
+      "img": "/zamow/img/papryka-nadziewana.webp",
       "unit": "szt",
       "featured": true
     },
@@ -3434,7 +3434,7 @@
       "cat": "surowki",
       "name": "Sałatka owocowa",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/salatka-owocowa.webp",
       "unit": "kg",
       "featured": true
     },
