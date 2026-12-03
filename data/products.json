@@ -1,5 +1,5 @@
 {
-  "version": 81,
+  "version": 82,
   "categories": [
     {
       "id": "obrane",
@@ -3261,7 +3261,7 @@
       "cat": "bakalie",
       "name": "Słonecznik łuskany",
       "emoji": "🛒",
-      "img": "",
+      "img": "/zamow/img/slonecznik.webp",
       "unit": "kg",
       "featured": true
     },
