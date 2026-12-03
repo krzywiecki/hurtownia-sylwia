@@ -1,5 +1,5 @@
 {
-  "version": 80,
+  "version": 81,
   "categories": [
     {
       "id": "obrane",
@@ -3348,7 +3348,7 @@
       "cat": "kiszonki",
       "name": "Ogórek kwaszony",
       "emoji": "🥒",
-      "img": "/zamow/img/ogorki-kiszone.webp",
+      "img": "/zamow/img/ogorek-kwaszony.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3735,6 +3735,11 @@
     "68": {
       "kapusta-kisz": {
         "img": "/zamow/img/kapusta-kiszona-lipce.webp"
+      }
+    },
+    "81": {
+      "ogorek-kisz": {
+        "img": "/zamow/img/ogorek-kwaszony.webp"
       }
     }
   }
