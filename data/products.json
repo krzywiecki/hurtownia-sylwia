@@ -1,5 +1,5 @@
 {
-  "version": 36,
+  "version": 37,
   "categories": [
     {
       "id": "obrane",
@@ -2089,7 +2089,7 @@
       "cat": "salaty",
       "name": "Liście laurowe",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/liscie-laurowe.webp",
       "unit": "szt",
       "featured": true
     },
