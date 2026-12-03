@@ -1,5 +1,5 @@
 {
-  "version": 48,
+  "version": 49,
   "categories": [
     {
       "id": "obrane",
@@ -2326,7 +2326,7 @@
       "cat": "salaty",
       "name": "Sałata masłowa",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/salata-maslowa.webp",
       "unit": "kg",
       "featured": true
     },
