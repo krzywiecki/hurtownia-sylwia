@@ -1,5 +1,5 @@
 {
-  "version": 52,
+  "version": 53,
   "categories": [
     {
       "id": "obrane",
@@ -2379,7 +2379,7 @@
       "cat": "salaty",
       "name": "Sałata rzymska",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/salata-rzymska.webp",
       "unit": "kg",
       "featured": true
     },
