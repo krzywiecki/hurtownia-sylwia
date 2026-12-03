@@ -1,5 +1,5 @@
 {
-  "version": 88,
+  "version": 89,
   "categories": [
     {
       "id": "obrane",
@@ -97,7 +97,7 @@
       "cat": "obrane",
       "name": "Burak obierany krojony",
       "emoji": "🟣",
-      "img": "",
+      "img": "/zamow/img/buraki-obrane.webp",
       "unit": "kg",
       "peeled": true
     },
@@ -155,7 +155,7 @@
       "cat": "obrane",
       "name": "Marchew obierana krojona",
       "emoji": "🥕",
-      "img": "",
+      "img": "/zamow/img/marchew-obrana.webp",
       "unit": "kg",
       "peeled": true
     },
@@ -183,7 +183,7 @@
       "cat": "obrane",
       "name": "Melon żółty obrany",
       "emoji": "🍈",
-      "img": "",
+      "img": "/zamow/img/melon-obrany.webp",
       "unit": "kg",
       "peeled": true
     },
@@ -202,7 +202,7 @@
       "cat": "obrane",
       "name": "Pomarańcza obierana",
       "emoji": "🍊",
-      "img": "",
+      "img": "/zamow/img/pomarancza-obierana.webp",
       "unit": "kg",
       "peeled": true
     },
@@ -251,7 +251,7 @@
       "cat": "obrane",
       "name": "Seler obierany krojony",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/seler-obrany.webp",
       "unit": "kg",
       "peeled": true
     },
@@ -270,7 +270,7 @@
       "cat": "obrane",
       "name": "Ziemniak obierany pakowany próżniowo",
       "emoji": "🥔",
-      "img": "",
+      "img": "/zamow/img/ziemniaki-obrane.webp",
       "unit": "kg",
       "peeled": true
     },
@@ -315,7 +315,7 @@
       "cat": "warzywa",
       "name": "Brokuł mini",
       "emoji": "🥦",
-      "img": "",
+      "img": "/zamow/img/brokuly.webp",
       "unit": "szt"
     },
     {
@@ -323,7 +323,7 @@
       "cat": "warzywa",
       "name": "Buraczki mini",
       "emoji": "🟣",
-      "img": "",
+      "img": "/zamow/img/burak-czerwony.webp",
       "unit": "opak."
     },
     {
@@ -349,7 +349,7 @@
       "cat": "warzywa",
       "name": "Burak czerwony baby",
       "emoji": "🟣",
-      "img": "",
+      "img": "/zamow/img/burak-czerwony.webp",
       "unit": "kg"
     },
     {
@@ -357,7 +357,7 @@
       "cat": "warzywa",
       "name": "Burak czerwony młody",
       "emoji": "🟣",
-      "img": "",
+      "img": "/zamow/img/burak-czerwony.webp",
       "unit": "kg"
     },
     {
@@ -365,7 +365,7 @@
       "cat": "warzywa",
       "name": "Burak czerwony podłużny",
       "emoji": "🟣",
-      "img": "",
+      "img": "/zamow/img/burak-czerwony.webp",
       "unit": "kg"
     },
     {
@@ -416,7 +416,7 @@
       "cat": "warzywa",
       "name": "Cebula żółta import",
       "emoji": "🧅",
-      "img": "",
+      "img": "/zamow/img/cebula-luz.webp",
       "unit": "kg"
     },
     {
@@ -441,7 +441,7 @@
       "cat": "warzywa",
       "name": "Cukinia mini",
       "emoji": "🥒",
-      "img": "",
+      "img": "/zamow/img/cukinia-zielona.webp",
       "unit": "opak."
     },
     {
@@ -467,7 +467,7 @@
       "cat": "warzywa",
       "name": "Czosnek",
       "emoji": "🧄",
-      "img": "",
+      "img": "/zamow/img/czosnek-import.webp",
       "unit": "szt"
     },
     {
@@ -493,7 +493,7 @@
       "cat": "warzywa",
       "name": "Czosnek „Kazach” – extra",
       "emoji": "🧄",
-      "img": "",
+      "img": "/zamow/img/czosnek-import.webp",
       "unit": "szt"
     },
     {
@@ -545,7 +545,7 @@
       "cat": "warzywa",
       "name": "Groszek cukrowy 250 g",
       "emoji": "🫛",
-      "img": "",
+      "img": "/zamow/img/groszek-cukrowy.webp",
       "unit": "szt"
     },
     {
@@ -650,7 +650,7 @@
       "cat": "warzywa",
       "name": "Kapusta młoda",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/kapusta-biala-2.webp",
       "unit": "kg"
     },
     {
@@ -658,7 +658,7 @@
       "cat": "warzywa",
       "name": "Kapusta młoda",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/kapusta-biala-2.webp",
       "unit": "szt"
     },
     {
@@ -719,7 +719,7 @@
       "cat": "warzywa",
       "name": "Marchewka luz – młoda",
       "emoji": "🥕",
-      "img": "",
+      "img": "/zamow/img/marchewka-luz.webp",
       "unit": "kg"
     },
     {
@@ -727,7 +727,7 @@
       "cat": "warzywa",
       "name": "Marchewka mini z natką",
       "emoji": "🥕",
-      "img": "",
+      "img": "/zamow/img/marchewka-z-nacia.webp",
       "unit": "opak."
     },
     {
@@ -786,7 +786,7 @@
       "cat": "warzywa",
       "name": "Ogórek gruntowy sałatkowy",
       "emoji": "🥒",
-      "img": "",
+      "img": "/zamow/img/ogorek-gruntowy-2.webp",
       "unit": "kg"
     },
     {
@@ -794,7 +794,7 @@
       "cat": "warzywa",
       "name": "Ogórek konserwowy",
       "emoji": "🥒",
-      "img": "",
+      "img": "/zamow/img/ogorek-gruntowy-2.webp",
       "unit": "szt"
     },
     {
@@ -837,7 +837,7 @@
       "cat": "warzywa",
       "name": "Papryka czerwona NL",
       "emoji": "🫑",
-      "img": "",
+      "img": "/zamow/img/papryka-czerwona-extra.webp",
       "unit": "kg"
     },
     {
@@ -886,7 +886,7 @@
       "cat": "warzywa",
       "name": "Papryka rożek",
       "emoji": "🫑",
-      "img": "",
+      "img": "/zamow/img/papryka-ramiro-czerwona.webp",
       "unit": "kg"
     },
     {
@@ -964,7 +964,7 @@
       "cat": "warzywa",
       "name": "Pomidor koktajlowy 500 g NL",
       "emoji": "🍅",
-      "img": "",
+      "img": "/zamow/img/pomidor-koktajlowy.webp",
       "unit": "szt"
     },
     {
@@ -988,7 +988,7 @@
       "cat": "warzywa",
       "name": "Pomidor malinowy bawole serce",
       "emoji": "🍅",
-      "img": "",
+      "img": "/zamow/img/pomidor-malinowy-extra.webp",
       "unit": "kg"
     },
     {
@@ -1005,7 +1005,7 @@
       "cat": "warzywa",
       "name": "Pomidor malinowy „Tomimaro”",
       "emoji": "🍅",
-      "img": "",
+      "img": "/zamow/img/pomidor-malinowy-extra.webp",
       "unit": "kg"
     },
     {
@@ -1048,7 +1048,7 @@
       "cat": "warzywa",
       "name": "Por",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/por.webp",
       "unit": "szt"
     },
     {
@@ -1074,7 +1074,7 @@
       "cat": "warzywa",
       "name": "Rzepa biała okrągła Tondo",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/rzepa-biala.webp",
       "unit": "szt"
     },
     {
@@ -1090,7 +1090,7 @@
       "cat": "warzywa",
       "name": "Rzepa mini",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/rzepa-biala.webp",
       "unit": "opak."
     },
     {
@@ -1098,7 +1098,7 @@
       "cat": "warzywa",
       "name": "Rzodkiewka obcinana",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/rzodkiewka.webp",
       "unit": "kg"
     },
     {
@@ -1133,7 +1133,7 @@
       "cat": "warzywa",
       "name": "Seler naciowy z liściem Polska",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/seler-naciowy.webp",
       "unit": "szt"
     },
     {
@@ -1159,7 +1159,7 @@
       "cat": "warzywa",
       "name": "Szparagi mini",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/szparagi-zielone.webp",
       "unit": "szt"
     },
     {
@@ -1185,7 +1185,7 @@
       "cat": "warzywa",
       "name": "Ziemniaki luz myty",
       "emoji": "🥔",
-      "img": "",
+      "img": "/zamow/img/ziemniak-polski.webp",
       "unit": "kg"
     },
     {
@@ -1210,7 +1210,7 @@
       "cat": "warzywa",
       "name": "Ziemniak luz Wineta",
       "emoji": "🥔",
-      "img": "",
+      "img": "/zamow/img/ziemniak-polski.webp",
       "unit": "kg"
     },
     {
@@ -1218,7 +1218,7 @@
       "cat": "warzywa",
       "name": "Ziemniak młody import Majorka",
       "emoji": "🥔",
-      "img": "",
+      "img": "/zamow/img/ziemniak-polski.webp",
       "unit": "kg"
     },
     {
@@ -1235,7 +1235,7 @@
       "cat": "warzywa",
       "name": "Ziemniak myty Koralik",
       "emoji": "🥔",
-      "img": "",
+      "img": "/zamow/img/ziemniak-koralik.webp",
       "unit": "kg"
     },
     {
@@ -1279,7 +1279,7 @@
       "cat": "owoce",
       "name": "Ananas extra",
       "emoji": "🍍",
-      "img": "",
+      "img": "/zamow/img/ananas.webp",
       "unit": "kg"
     },
     {
@@ -1296,7 +1296,7 @@
       "cat": "owoce",
       "name": "Arbuz czerwony bezpestkowy",
       "emoji": "🍉",
-      "img": "",
+      "img": "/zamow/img/arbuz.webp",
       "unit": "kg"
     },
     {
@@ -1304,7 +1304,7 @@
       "cat": "owoce",
       "name": "Avocado",
       "emoji": "🥑",
-      "img": "",
+      "img": "/zamow/img/avocado.webp",
       "unit": "kg"
     },
     {
@@ -1338,7 +1338,7 @@
       "cat": "owoce",
       "name": "Banan extra",
       "emoji": "🍌",
-      "img": "",
+      "img": "/zamow/img/banan.webp",
       "unit": "kg"
     },
     {
@@ -1355,7 +1355,7 @@
       "cat": "owoce",
       "name": "Borówka amerykańska 125 g",
       "emoji": "🫐",
-      "img": "",
+      "img": "/zamow/img/borowka.webp",
       "unit": "szt"
     },
     {
@@ -1372,7 +1372,7 @@
       "cat": "owoce",
       "name": "Brzoskwinia extra",
       "emoji": "🍑",
-      "img": "",
+      "img": "/zamow/img/brzoskwinia.webp",
       "unit": "kg"
     },
     {
@@ -1398,7 +1398,7 @@
       "cat": "owoce",
       "name": "Cytryna RPA",
       "emoji": "🍋",
-      "img": "",
+      "img": "/zamow/img/cytryna.webp",
       "unit": "kg"
     },
     {
@@ -1415,7 +1415,7 @@
       "cat": "owoce",
       "name": "Czereśnie świeże extra – kal. +32",
       "emoji": "🍒",
-      "img": "",
+      "img": "/zamow/img/czeresnie.webp",
       "unit": "kg"
     },
     {
@@ -1459,7 +1459,7 @@
       "cat": "owoce",
       "name": "Grapefruit czerwony sokowy",
       "emoji": "🍊",
-      "img": "",
+      "img": "/zamow/img/grapefruit.webp",
       "unit": "kg"
     },
     {
@@ -1467,7 +1467,7 @@
       "cat": "owoce",
       "name": "Grapefruit Floryda – USA",
       "emoji": "🍊",
-      "img": "",
+      "img": "/zamow/img/grapefruit.webp",
       "unit": "kg"
     },
     {
@@ -1500,7 +1500,7 @@
       "cat": "owoce",
       "name": "Jabłko czerwone import",
       "emoji": "🍎",
-      "img": "",
+      "img": "/zamow/img/jablko.webp",
       "unit": "kg"
     },
     {
@@ -1516,7 +1516,7 @@
       "cat": "owoce",
       "name": "Jabłko krajowe drobne",
       "emoji": "🍎",
-      "img": "",
+      "img": "/zamow/img/jablko.webp",
       "unit": "kg"
     },
     {
@@ -1558,7 +1558,7 @@
       "cat": "owoce",
       "name": "Kaki",
       "emoji": "🍏",
-      "img": "",
+      "img": "/zamow/img/kaki.webp",
       "unit": "kg"
     },
     {
@@ -1584,7 +1584,7 @@
       "cat": "owoce",
       "name": "Kiwi extra – Nowa Zelandia",
       "emoji": "🥝",
-      "img": "",
+      "img": "/zamow/img/kiwi.webp",
       "unit": "szt"
     },
     {
@@ -1592,7 +1592,7 @@
       "cat": "owoce",
       "name": "Kiwi kosz Italia",
       "emoji": "🥝",
-      "img": "",
+      "img": "/zamow/img/kiwi.webp",
       "unit": "kg"
     },
     {
@@ -1663,7 +1663,7 @@
       "cat": "owoce",
       "name": "Malina świeża 250 g",
       "emoji": "🫐",
-      "img": "",
+      "img": "/zamow/img/malina.webp",
       "unit": "szt"
     },
     {
@@ -1689,7 +1689,7 @@
       "cat": "owoce",
       "name": "Mango świeże samolotowe",
       "emoji": "🥭",
-      "img": "",
+      "img": "/zamow/img/mango.webp",
       "unit": "szt"
     },
     {
@@ -1758,7 +1758,7 @@
       "cat": "owoce",
       "name": "Nektarynka extra",
       "emoji": "🍑",
-      "img": "",
+      "img": "/zamow/img/nektarynka.webp",
       "unit": "kg"
     },
     {
@@ -1766,7 +1766,7 @@
       "cat": "owoce",
       "name": "Papaja Famosa",
       "emoji": "🍏",
-      "img": "",
+      "img": "/zamow/img/papaja.webp",
       "unit": "szt"
     },
     {
@@ -1810,7 +1810,7 @@
       "cat": "owoce",
       "name": "Pomarańcza sokowa",
       "emoji": "🍊",
-      "img": "",
+      "img": "/zamow/img/pomarancza.webp",
       "unit": "kg"
     },
     {
@@ -1877,7 +1877,7 @@
       "cat": "owoce",
       "name": "Truskawki 500 g",
       "emoji": "🍓",
-      "img": "",
+      "img": "/zamow/img/truskawka.webp",
       "unit": "szt"
     },
     {
@@ -1894,7 +1894,7 @@
       "cat": "owoce",
       "name": "Winogrono białe extra Italia",
       "emoji": "🍇",
-      "img": "",
+      "img": "/zamow/img/winogrono-biale.webp",
       "unit": "kg"
     },
     {
@@ -1911,7 +1911,7 @@
       "cat": "owoce",
       "name": "Winogrono czarne extra Italia",
       "emoji": "🍇",
-      "img": "",
+      "img": "/zamow/img/winogrono-czarne.webp",
       "unit": "kg"
     },
     {
@@ -1970,7 +1970,7 @@
       "cat": "salaty",
       "name": "Bazylia zielona XXL",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/bazylia-doniczka.webp",
       "unit": "szt"
     },
     {
@@ -2021,7 +2021,7 @@
       "cat": "salaty",
       "name": "Jarmuż liście",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/jarmuz-krojony.webp",
       "unit": "szt"
     },
     {
@@ -2046,7 +2046,7 @@
       "cat": "salaty",
       "name": "Koperek świeży 100 g",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/koper-swiezy.webp",
       "unit": "szt"
     },
     {
@@ -2165,7 +2165,7 @@
       "cat": "salaty",
       "name": "Mięta świeża",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/mieta-doniczka.webp",
       "unit": "kg"
     },
     {
@@ -2200,7 +2200,7 @@
       "cat": "salaty",
       "name": "Pietruszka natka dekoracyjna 100 g",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/pietruszka-natka.webp",
       "unit": "szt"
     },
     {
@@ -2208,7 +2208,7 @@
       "cat": "salaty",
       "name": "Pietruszka natka 100 g",
       "emoji": "🌿",
-      "img": "",
+      "img": "/zamow/img/pietruszka-natka.webp",
       "unit": "szt"
     },
     {
@@ -2216,7 +2216,7 @@
       "cat": "salaty",
       "name": "Rozmaryn świeży",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/rozmaryn.webp",
       "unit": "szt"
     },
     {
@@ -2241,7 +2241,7 @@
       "cat": "salaty",
       "name": "Rozmaryn świeży doniczka mega XXL",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/rozmaryn.webp",
       "unit": "kg"
     },
     {
@@ -2258,7 +2258,7 @@
       "cat": "salaty",
       "name": "Rukiew wodna",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/rukiew.webp",
       "unit": "szt"
     },
     {
@@ -2335,7 +2335,7 @@
       "cat": "salaty",
       "name": "Sałata masłowa myta",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/salata-maslowa.webp",
       "unit": "szt"
     },
     {
@@ -2396,7 +2396,7 @@
       "cat": "salaty",
       "name": "Sałata rzymska baby zielona",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/salata-rzymska.webp",
       "unit": "kg"
     },
     {
@@ -2489,7 +2489,7 @@
       "cat": "salaty",
       "name": "Szczypiorek tradycyjny cienki 100 g",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/szczypior.webp",
       "unit": "szt"
     },
     {
@@ -2548,7 +2548,7 @@
       "cat": "salaty",
       "name": "Tymianek świeży doniczka duża",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/tymianek.webp",
       "unit": "szt"
     },
     {
@@ -2565,7 +2565,7 @@
       "cat": "grzyby",
       "name": "Boczniak 250 g",
       "emoji": "🍄",
-      "img": "",
+      "img": "/zamow/img/boczniaki.webp",
       "unit": "szt"
     },
     {
@@ -2591,7 +2591,7 @@
       "cat": "grzyby",
       "name": "Borowik suszony 20 g",
       "emoji": "🍄",
-      "img": "",
+      "img": "/zamow/img/borowik-suszony.webp",
       "unit": "szt"
     },
     {
@@ -2669,7 +2669,7 @@
       "cat": "grzyby",
       "name": "Podgrzybek suszony",
       "emoji": "🍄",
-      "img": "",
+      "img": "/zamow/img/podgrzybek-suszony.webp",
       "unit": "szt"
     },
     {
@@ -2761,7 +2761,7 @@
       "cat": "kielki",
       "name": "Kiełki słonecznika",
       "emoji": "🌱",
-      "img": "",
+      "img": "/zamow/img/micro-slonecznik.webp",
       "unit": "szt"
     },
     {
@@ -2860,7 +2860,7 @@
       "cat": "kielki",
       "name": "Micro zioło bazyli zielonej",
       "emoji": "🌱",
-      "img": "",
+      "img": "/zamow/img/micro-bazylia.webp",
       "unit": "szt"
     },
     {
@@ -3106,7 +3106,7 @@
       "cat": "bakalie",
       "name": "Dynia prażona",
       "emoji": "🎃",
-      "img": "",
+      "img": "/zamow/img/pestki-dyni.webp",
       "unit": "kg"
     },
     {
@@ -3114,7 +3114,7 @@
       "cat": "bakalie",
       "name": "Fasola Jaś drobna",
       "emoji": "🫘",
-      "img": "",
+      "img": "/zamow/img/fasola-jas.webp",
       "unit": "kg"
     },
     {
@@ -3122,7 +3122,7 @@
       "cat": "bakalie",
       "name": "Fasola Jaś duża – tyczna",
       "emoji": "🫘",
-      "img": "",
+      "img": "/zamow/img/fasola-jas.webp",
       "unit": "kg"
     },
     {
@@ -3332,7 +3332,7 @@
       "cat": "kiszonki",
       "name": "Kapusta kwaszona",
       "emoji": "🥬",
-      "img": "",
+      "img": "/zamow/img/kapusta-kiszona-lipce.webp",
       "unit": "kg"
     },
     {
@@ -3570,7 +3570,7 @@
       "cat": "jajka",
       "name": "Jajka świeże klasa I „M” – chów ściółkowy",
       "emoji": "🥚",
-      "img": "",
+      "img": "/zamow/img/jajka.webp",
       "unit": "szt"
     }
   ],
