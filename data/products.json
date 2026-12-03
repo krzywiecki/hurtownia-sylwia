@@ -1,5 +1,5 @@
 {
-  "version": 31,
+  "version": 32,
   "categories": [
     {
       "id": "obrane",
@@ -2012,7 +2012,7 @@
       "cat": "salaty",
       "name": "Jarmuż krojony",
       "emoji": "🥬",
-      "img": "/img/jarmuz.webp",
+      "img": "/zamow/img/jarmuz-krojony.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3705,6 +3705,11 @@
     "31": {
       "bazylia": {
         "img": "/zamow/img/bazylia-doniczka.webp"
+      }
+    },
+    "32": {
+      "jarmuz": {
+        "img": "/zamow/img/jarmuz-krojony.webp"
       }
     }
   }
