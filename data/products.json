@@ -1,5 +1,5 @@
 {
-  "version": 77,
+  "version": 78,
   "categories": [
     {
       "id": "obrane",
@@ -3217,7 +3217,7 @@
       "cat": "bakalie",
       "name": "Orzech pistacjowy",
       "emoji": "🥜",
-      "img": "",
+      "img": "/zamow/img/orzech-pistacjowy.webp",
       "unit": "kg",
       "featured": true
     },
@@ -3226,7 +3226,7 @@
       "cat": "bakalie",
       "name": "Orzech włoski łuskany",
       "emoji": "🥜",
-      "img": "",
+      "img": "/zamow/img/orzech-wloski.webp",
       "unit": "kg",
       "featured": true
     },
