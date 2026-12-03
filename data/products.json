@@ -1,5 +1,5 @@
 {
-  "version": 75,
+  "version": 76,
   "categories": [
     {
       "id": "obrane",
@@ -3062,7 +3062,7 @@
       "cat": "kwiaty",
       "name": "Kwiatki jadalne róży",
       "emoji": "🌸",
-      "img": "",
+      "img": "/zamow/img/kwiatki-roza.webp",
       "unit": "opak.",
       "featured": true
     },
